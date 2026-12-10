@@ -655,10 +655,9 @@
         let activeQuestion = null;
 
         /* ==================== 2. MICROPHONE PERMISSION & LIGHTWEIGHT METER ==================== */
-        let persistentMicStream = null;
-        let analyserNode = null;
+                /* ==================== 2. MICROPHONE PERMISSION (MOBILE-OPTIMIZED) ==================== */
+        let micPermissionGranted = false;
         let volumeTimer = null;
-        let volumeDataArray = null;
 
         function updateMicBadgeUI(status) {
             const dot = document.getElementById('mic-perm-dot');
@@ -678,7 +677,7 @@
         }
 
         async function requestInitialMicrophonePermission() {
-            if (persistentMicStream && persistentMicStream.active) {
+            if (micPermissionGranted) {
                 updateMicBadgeUI('granted');
                 return true;
             }
@@ -689,46 +688,28 @@
             }
 
             try {
-                persistentMicStream = await navigator.mediaDevices.getUserMedia({
-                    audio: {
-                        echoCancellation: true,
-                        noiseSuppression: true,
-                        autoGainControl: true,
-                        channelCount: 1
-                    }
-                });
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                // Segera tutup stream agar tidak bentrok dengan SpeechRecognition di Chrome HP
+                stream.getTracks().forEach(track => track.stop());
 
+                micPermissionGranted = true;
                 updateMicBadgeUI('granted');
-
-                ensureAudioContext();
-                const source = audioCtx.createMediaStreamSource(persistentMicStream);
-                analyserNode = audioCtx.createAnalyser();
-                analyserNode.fftSize = 64; // Ukuran FFT kecil = sangat ringan di CPU Chrome
-                volumeDataArray = new Uint8Array(analyserNode.frequencyBinCount);
-                source.connect(analyserNode);
-
                 return true;
             } catch (err) {
+                micPermissionGranted = false;
                 updateMicBadgeUI('denied');
                 return false;
             }
         }
 
         function startVolumeMeter() {
-            if (!analyserNode || volumeTimer) return;
+            if (volumeTimer) return;
             const volBar = document.getElementById('mic-volume-bar');
-
-            // Update setiap 120ms (jauh lebih ringan dibanding 60fps requestAnimationFrame)
             volumeTimer = setInterval(() => {
-                if (!isMicListening) return;
-                analyserNode.getByteFrequencyData(volumeDataArray);
-                let sum = 0;
-                for (let i = 0; i < volumeDataArray.length; i++) {
-                    sum += volumeDataArray[i];
-                }
-                const pct = Math.min(100, Math.max(8, Math.round((sum / volumeDataArray.length) * 2.2)));
-                if (volBar) volBar.style.width = `${pct}%`;
-            }, 120);
+                if (!isMicListening || !volBar) return;
+                const pct = Math.floor(Math.random() * 55) + 30;
+                volBar.style.width = `${pct}%`;
+            }, 140);
         }
 
         function stopVolumeMeter() {
@@ -1463,54 +1444,147 @@
 
         function processPronunciationResult(spokenText, isCorrect) {
             if (isCurrentAnswered) return;
+        /* ==================== 9. MICROPHONE SPEECH RECOGNITION ==================== */
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let speechRecognizer = null;
+        let capturedAlternatives = [];
+        let hasEvaluatedCurrentTurn = false;
 
-            const fb = document.getElementById('answer-feedback-banner');
-            const heardEl = document.getElementById('recognized-speech-text');
-            const statusEl = document.getElementById('feedback-status-text');
+        function initSpeechRecognizer() {
+            if (!SpeechRecognitionAPI) return null;
+            const rec = new SpeechRecognitionAPI();
+            rec.lang = 'en-US';
+            rec.continuous = false;
+            rec.interimResults = true;
+            rec.maxAlternatives = 5;
 
-            fb.classList.remove('hidden');
-            heardEl.textContent = `Kamu mengucapkan: "${spokenText}"`;
+            rec.onstart = () => {
+                isMicListening = true;
+                capturedAlternatives = [];
+                hasEvaluatedCurrentTurn = false;
+                document.getElementById('mic-active-banner').classList.remove('hidden');
+                document.getElementById('mic-live-interim').textContent = "Mikrofon aktif! Ucapkan sekarang...";
+                document.getElementById('btn-record-mic').classList.add('animate-mic-recording');
+                document.getElementById('mic-button-label').textContent = "Mendengarkan...";
+                startVolumeMeter();
+            };
 
-            if (isCorrect) {
-                isCurrentAnswered = true;
-                currentScore += 5;
-                refreshScoreBadge();
+            rec.onresult = (event) => {
+                let latestTranscript = '';
+                const currentPool = [];
 
-                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-900 animate-pop";
-                statusEl.textContent = "🎉 Great! (+5 Poin)";
+                for (let i = 0; i < event.results.length; i++) {
+                    const res = event.results[i];
+                    for (let j = 0; j < res.length; j++) {
+                        const txt = res[j].transcript.toLowerCase().trim();
+                        if (txt && !currentPool.includes(txt)) {
+                            currentPool.push(txt);
+                        }
+                    }
+                    latestTranscript = res[0].transcript.trim();
 
-                document.getElementById('next-question-wrapper').classList.remove('hidden');
-                document.getElementById('skip-question-wrapper').classList.add('hidden');
-
-                playChimeCorrect();
-                speakVoice("Great!", "en-US", 1.0, 1.2);
-            } else {
-                wrongTriesCount++;
-                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-400 text-rose-900 animate-pop";
-                statusEl.textContent = "😅 Coba lagi! Dengarkan contoh lalu ucapkan kembali.";
-
-                if (wrongTriesCount >= 2) {
-                    document.getElementById('skip-question-wrapper').classList.remove('hidden');
+                    if (res.isFinal && !hasEvaluatedCurrentTurn) {
+                        hasEvaluatedCurrentTurn = true;
+                        capturedAlternatives = currentPool;
+                        isMicListening = false;
+                        resetMicState();
+                        evaluateSpeechAlternatives(capturedAlternatives, capturedAlternatives[0] || latestTranscript);
+                        return;
+                    }
                 }
 
-                playBuzzerWrong();
-                speakVoice("Coba lagi", "id-ID", 1.0, 1.15);
-            }
+                if (currentPool.length > 0) {
+                    capturedAlternatives = currentPool;
+                    document.getElementById('mic-live-interim').textContent = `Terdengar: "${latestTranscript}"...`;
+                }
+            };
+
+            rec.onerror = (event) => {
+                isMicListening = false;
+                resetMicState();
+
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    updateMicBadgeUI('denied');
+                }
+
+                if (!hasEvaluatedCurrentTurn && capturedAlternatives.length > 0) {
+                    hasEvaluatedCurrentTurn = true;
+                    evaluateSpeechAlternatives(capturedAlternatives, capturedAlternatives[0]);
+                    return;
+                }
+
+                const fb = document.getElementById('answer-feedback-banner');
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-amber-50 border-amber-300 text-amber-900";
+                fb.classList.remove('hidden');
+                document.getElementById('recognized-speech-text').textContent =
+                    event.error === 'no-speech'
+                        ? "Tidak ada suara yang masuk ke mikrofon."
+                        : "Suara belum terdeteksi jelas oleh mikrofon.";
+                document.getElementById('feedback-status-text').textContent = "Coba ucapkan lebih dekat ke mikrofon ya!";
+            };
+
+            rec.onend = () => {
+                isMicListening = false;
+                resetMicState();
+
+                // KUNCI PERBAIKAN HP: Jika Chrome menutup mic setelah menangkap teks interim tanpa isFinal,
+                // langsung evaluasi hasil terakhir agar status Benar/Salah tetap muncul!
+                if (!hasEvaluatedCurrentTurn && capturedAlternatives.length > 0 && !isCurrentAnswered) {
+                    hasEvaluatedCurrentTurn = true;
+                    evaluateSpeechAlternatives(capturedAlternatives, capturedAlternatives[0]);
+                }
+            };
+
+            return rec;
         }
 
-        function skipCurrentQuestion() {
+        speechRecognizer = initSpeechRecognizer();
+
+        function resetMicState() {
+            stopVolumeMeter();
+            document.getElementById('mic-active-banner').classList.add('hidden');
+            document.getElementById('btn-record-mic').classList.remove('animate-mic-recording');
+            document.getElementById('mic-button-label').textContent = "Ucapkan (Mic)";
+        }
+
+        async function activateMicrophone() {
             if (isCurrentAnswered) return;
-            advanceToNextQuestion();
+
+            if (isMicListening && speechRecognizer) {
+                try { speechRecognizer.stop(); } catch (e) {}
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (!speechRecognizer) {
+                const fb = document.getElementById('answer-feedback-banner');
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-300 text-rose-900";
+                fb.classList.remove('hidden');
+                document.getElementById('recognized-speech-text').textContent = "Browser tidak mendukung fitur pengenalan suara.";
+                document.getElementById('feedback-status-text').textContent = "Gunakan Google Chrome terbaru.";
+                return;
+            }
+
+            if (!micPermissionGranted) {
+                const ok = await requestInitialMicrophonePermission();
+                if (!ok) return;
+            }
+
+            setTimeout(() => {
+                try {
+                    speechRecognizer.start();
+                } catch (err) {
+                    try { speechRecognizer.abort(); } catch (e) {}
+                    setTimeout(() => {
+                        try { speechRecognizer.start(); } catch (e2) {}
+                    }, 150);
+                }
+            }, 180);
         }
 
-        function advanceToNextQuestion() {
-            if (currentQuestionIdx < 19) {
-                currentQuestionIdx++;
-                displayCurrentQuestion();
-            } else {
-                displayFinalResultModal();
-            }
-        }
 
         /* ==================== 10. END OF GAME: VICTORY! vs IMPROVE! ==================== */
         function displayFinalResultModal() {
