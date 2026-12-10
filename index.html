@@ -32,12 +32,10 @@
             font-family: var(--font-display);
         }
 
-        /* Jeda animasi pada halaman yang sedang tersembunyi (hemat CPU/GPU Chrome) */
         section.hidden * {
             animation-play-state: paused !important;
         }
 
-        /* ==================== LIGHTWEIGHT GPU ANIMATIONS ==================== */
         @keyframes sunSpinSlow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -122,7 +120,6 @@
         .eq-bars span:nth-child(4) { animation-delay: 0.36s; }
         .eq-bars span:nth-child(5) { animation-delay: 0.18s; }
 
-        /* ==================== PAGE BACKGROUNDS ==================== */
         .bg-page-welcome {
             background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 38%, #bae6fd 68%, #86efac 68%, #22c55e 100%);
         }
@@ -179,7 +176,6 @@
     <!-- ===================================================================== -->
     <section id="page-1" class="bg-page-welcome min-h-screen w-full flex flex-col items-center justify-between relative overflow-hidden px-4 py-6 sm:py-8">
 
-        <!-- Radiant Animated Sun (Top Right) -->
         <div class="absolute top-4 right-5 sm:top-6 sm:right-14 w-24 h-24 sm:w-32 sm:h-32 pointer-events-none">
             <svg viewBox="0 0 120 120" class="w-full h-full">
                 <g class="animate-sun-rays" stroke="#FDE047" stroke-width="6" stroke-linecap="round">
@@ -197,7 +193,6 @@
             </svg>
         </div>
 
-        <!-- Rainbow Arch Behind Title -->
         <div class="absolute top-16 sm:top-12 left-1/2 -translate-x-1/2 w-[95vw] max-w-3xl opacity-45 pointer-events-none">
             <svg viewBox="0 0 600 260" class="w-full h-auto">
                 <path d="M40 250 A260 230 0 0 1 560 250" fill="none" stroke="#EF4444" stroke-width="14"/>
@@ -209,12 +204,10 @@
             </svg>
         </div>
 
-        <!-- Fluffy Drifting Clouds -->
         <div class="absolute top-14 left-0 w-36 sm:w-44 opacity-90 pointer-events-none" style="animation: cloudDrift 38s linear infinite; will-change: transform;">
             <svg viewBox="0 0 180 90"><path d="M40 72 H140 A25 25 0 0 0 140 24 A34 34 0 0 0 78 15 A28 28 0 0 0 40 72 Z" fill="#FFFFFF"/></svg>
         </div>
 
-        <!-- Twinkling Sparkles -->
         <div class="absolute top-24 left-1/4 text-yellow-200 animate-twinkle pointer-events-none">
             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
         </div>
@@ -222,7 +215,6 @@
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
         </div>
 
-        <!-- Top Title Header -->
         <div class="z-10 text-center mt-8 sm:mt-4 max-w-2xl mx-auto animate-pop">
             <div class="inline-flex items-center gap-2 bg-white px-5 py-1.5 rounded-full shadow-md border-2 border-amber-400 mb-3">
                 <span>🎒</span>
@@ -237,7 +229,6 @@
             </p>
         </div>
 
-        <!-- Center Stage: BONEKA LAKI-LAKI DI KIRI, TOMBOL MULAI DI TENGAH, BONEKA PEREMPUAN DI KANAN -->
         <div class="z-10 w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4 my-auto px-2 sm:px-6 relative">
 
             <div class="hidden sm:block absolute left-1/4 -top-6 text-2xl music-note-1 pointer-events-none">🎵</div>
@@ -334,7 +325,6 @@
             </div>
         </div>
 
-        <!-- Decorative Meadow Flowers at Bottom -->
         <div class="w-full flex justify-around items-end pointer-events-none text-2xl sm:text-3xl pt-2">
             <span>🌼</span><span>🌷</span><span>🌻</span><span>🌺</span><span>🌸</span><span>🌼</span>
         </div>
@@ -474,7 +464,6 @@
     <!-- ===================================================================== -->
     <section id="page-4" class="bg-page-gameplay min-h-screen w-full hidden flex-col justify-between px-3 sm:px-6 py-4 text-white relative overflow-hidden">
 
-        <!-- TOP HUD BAR -->
         <header class="z-20 w-full max-w-5xl mx-auto flex items-center justify-between gap-2 pt-10 sm:pt-2">
             <button onclick="openExitConfirm()" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
                 <span>🏠</span>
@@ -499,14 +488,12 @@
             </div>
         </header>
 
-        <!-- Progress Bar -->
         <div class="z-20 w-full max-w-2xl mx-auto my-2.5">
             <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden p-0.5 border border-white/20">
                 <div id="hud-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 rounded-full transition-all duration-300" style="width: 5%;"></div>
             </div>
         </div>
 
-        <!-- MAIN QUIZ CARD -->
         <main class="z-20 w-full max-w-2xl mx-auto my-auto">
             <div class="bg-white text-slate-800 rounded-3xl shadow-2xl border-4 border-indigo-300 p-5 sm:p-8 text-center relative">
 
@@ -529,7 +516,6 @@
                     Artinya: Apel
                 </p>
 
-                <!-- LISTEN & MICROPHONE BUTTONS -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                     <button id="btn-play-example" onclick="pronounceCurrentTarget()" class="btn-3d bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white rounded-2xl py-3.5 px-5 flex items-center justify-center gap-2.5 font-extrabold text-base sm:text-lg cursor-pointer">
                         <span class="text-2xl">🔊</span>
@@ -542,7 +528,6 @@
                     </button>
                 </div>
 
-                <!-- Active Microphone Equalizer Banner + Real-Time Volume Meter -->
                 <div id="mic-active-banner" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 mb-4 flex flex-col items-center">
                     <div class="eq-bars flex items-center gap-1.5 h-8 px-4 py-1 bg-rose-500 rounded-full mb-1.5">
                         <span></span><span></span><span></span><span></span><span></span>
@@ -555,7 +540,6 @@
                     </p>
                 </div>
 
-                <!-- Feedback Result Banner -->
                 <div id="answer-feedback-banner" class="hidden rounded-2xl p-3.5 mb-4 border-2">
                     <p id="recognized-speech-text" class="text-xs sm:text-sm font-bold text-slate-600 mb-1">
                         Suara terdeteksi: "..."
@@ -565,7 +549,6 @@
                     </p>
                 </div>
 
-                <!-- Tombol LANJUT -->
                 <div id="next-question-wrapper" class="hidden mt-3 animate-pop">
                     <button id="btn-next-question" onclick="advanceToNextQuestion()" class="btn-3d w-full bg-gradient-to-b from-lime-300 via-emerald-400 to-green-500 hover:from-lime-200 hover:to-green-400 border-3 border-emerald-700 rounded-2xl py-3.5 px-6 flex items-center justify-center gap-2.5 cursor-pointer">
                         <span style="color: #000000;" class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide">
@@ -575,7 +558,6 @@
                     </button>
                 </div>
 
-                <!-- Skip Option after 2 incorrect tries -->
                 <div id="skip-question-wrapper" class="hidden mt-3">
                     <button onclick="skipCurrentQuestion()" class="text-xs font-extrabold text-slate-400 hover:text-slate-600 underline cursor-pointer">
                         Lewati soal ini (0 poin) ⏭️
@@ -640,7 +622,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: LIGHTWEIGHT AUDIO, 160 SOAL, & SPEECH RECOGNITION         -->
+    <!-- JAVASCRIPT: COMPLETE & BUG-FREE MOBILE SPEECH RECOGNITION             -->
     <!-- ===================================================================== -->
     <script>
         /* ==================== 1. APPLICATION STATE ==================== */
@@ -654,8 +636,7 @@
         let isMicListening = false;
         let activeQuestion = null;
 
-        /* ==================== 2. MICROPHONE PERMISSION & LIGHTWEIGHT METER ==================== */
-                /* ==================== 2. MICROPHONE PERMISSION (MOBILE-OPTIMIZED) ==================== */
+        /* ==================== 2. MICROPHONE PERMISSION (MOBILE-OPTIMIZED) ==================== */
         let micPermissionGranted = false;
         let volumeTimer = null;
 
@@ -689,7 +670,6 @@
 
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                // Segera tutup stream agar tidak bentrok dengan SpeechRecognition di Chrome HP
                 stream.getTracks().forEach(track => track.stop());
 
                 micPermissionGranted = true;
@@ -731,9 +711,11 @@
         function ensureAudioContext() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContextClass();
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
             }
-            if (audioCtx.state === 'suspended') {
+            if (audioCtx && audioCtx.state === 'suspended') {
                 audioCtx.resume();
             }
         }
@@ -1189,7 +1171,8 @@
 
             navigateToPage(2);
             setTimeout(() => {
-                document.getElementById('input-player-name').focus();
+                const nameInput = document.getElementById('input-player-name');
+                if (nameInput) nameInput.focus();
             }, 120);
         }
 
@@ -1220,7 +1203,7 @@
 
         function renderCategoryCards() {
             const container = document.getElementById('categories-container');
-            if (container.children.length > 0) return; // Tidak render ulang jika sudah ada
+            if (container.children.length > 0) return;
 
             const fragment = document.createDocumentFragment();
             Object.keys(GAME_CATEGORIES).forEach(key => {
@@ -1304,149 +1287,6 @@
         /* ==================== 9. MICROPHONE SPEECH RECOGNITION ==================== */
         const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
         let speechRecognizer = null;
-
-        function initSpeechRecognizer() {
-            if (!SpeechRecognitionAPI) return null;
-            const rec = new SpeechRecognitionAPI();
-            rec.lang = 'en-US';
-            rec.continuous = false;
-            rec.interimResults = true;
-            rec.maxAlternatives = 5;
-
-            rec.onstart = () => {
-                isMicListening = true;
-                document.getElementById('mic-active-banner').classList.remove('hidden');
-                document.getElementById('mic-live-interim').textContent = "Mikrofon aktif! Ucapkan sekarang...";
-                document.getElementById('btn-record-mic').classList.add('animate-mic-recording');
-                document.getElementById('mic-button-label').textContent = "Mendengarkan...";
-                startVolumeMeter();
-            };
-
-            rec.onresult = (event) => {
-                let interimText = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
-                    if (event.results[i].isFinal) {
-                        isMicListening = false;
-                        resetMicState();
-
-                        const alternatives = [];
-                        for (let j = 0; j < event.results[i].length; j++) {
-                            alternatives.push(event.results[i][j].transcript.toLowerCase().trim());
-                        }
-                        const firstHeard = alternatives[0] || "";
-                        evaluateSpeechAlternatives(alternatives, firstHeard);
-                        return;
-                    } else {
-                        interimText += event.results[i][0].transcript;
-                    }
-                }
-
-                if (interimText) {
-                    document.getElementById('mic-live-interim').textContent = `Terdengar: "${interimText}"...`;
-                }
-            };
-
-            rec.onerror = (event) => {
-                isMicListening = false;
-                resetMicState();
-
-                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                    updateMicBadgeUI('denied');
-                }
-
-                const fb = document.getElementById('answer-feedback-banner');
-                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-amber-50 border-amber-300 text-amber-900";
-                fb.classList.remove('hidden');
-                document.getElementById('recognized-speech-text').textContent =
-                    event.error === 'no-speech'
-                        ? "Tidak ada suara yang masuk ke mikrofon."
-                        : "Suara belum terdeteksi jelas oleh mikrofon.";
-                document.getElementById('feedback-status-text').textContent = "Coba ucapkan lebih dekat ke mikrofon ya!";
-            };
-
-            rec.onend = () => {
-                isMicListening = false;
-                resetMicState();
-            };
-
-            return rec;
-        }
-
-        speechRecognizer = initSpeechRecognizer();
-
-        function resetMicState() {
-            stopVolumeMeter();
-            document.getElementById('mic-active-banner').classList.add('hidden');
-            document.getElementById('btn-record-mic').classList.remove('animate-mic-recording');
-            document.getElementById('mic-button-label').textContent = "Ucapkan (Mic)";
-        }
-
-        async function activateMicrophone() {
-            if (isCurrentAnswered) return;
-
-            if (isMicListening && speechRecognizer) {
-                try { speechRecognizer.stop(); } catch (e) {}
-                return;
-            }
-
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-
-            if (!speechRecognizer) {
-                const fb = document.getElementById('answer-feedback-banner');
-                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-300 text-rose-900";
-                fb.classList.remove('hidden');
-                document.getElementById('recognized-speech-text').textContent = "Browser tidak mendukung fitur pengenalan suara.";
-                document.getElementById('feedback-status-text').textContent = "Gunakan Google Chrome terbaru.";
-                return;
-            }
-
-            if (!persistentMicStream || !persistentMicStream.active) {
-                await requestInitialMicrophonePermission();
-            }
-
-            setTimeout(() => {
-                try {
-                    speechRecognizer.start();
-                } catch (err) {
-                    try { speechRecognizer.abort(); } catch (e) {}
-                    setTimeout(() => {
-                        try { speechRecognizer.start(); } catch (e2) {}
-                    }, 120);
-                }
-            }, 150);
-        }
-
-        function cleanSpeechString(str) {
-            return str.toLowerCase().replace(/[.,!?'"-]/g, '').trim();
-        }
-
-        function evaluateSpeechAlternatives(alternatives, primaryText) {
-            const targetClean = cleanSpeechString(activeQuestion.en);
-            const validPool = (activeQuestion.accept || [targetClean]).map(cleanSpeechString);
-
-            let isMatch = false;
-            for (const alt of alternatives) {
-                const altClean = cleanSpeechString(alt);
-                if (
-                    altClean === targetClean ||
-                    validPool.includes(altClean) ||
-                    altClean.includes(targetClean)
-                ) {
-                    isMatch = true;
-                    break;
-                }
-            }
-
-            processPronunciationResult(primaryText, isMatch);
-        }
-
-        function processPronunciationResult(spokenText, isCorrect) {
-            if (isCurrentAnswered) return;
-        /* ==================== 9. MICROPHONE SPEECH RECOGNITION ==================== */
-        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-        let speechRecognizer = null;
         let capturedAlternatives = [];
         let hasEvaluatedCurrentTurn = false;
 
@@ -1527,8 +1367,6 @@
                 isMicListening = false;
                 resetMicState();
 
-                // KUNCI PERBAIKAN HP: Jika Chrome menutup mic setelah menangkap teks interim tanpa isFinal,
-                // langsung evaluasi hasil terakhir agar status Benar/Salah tetap muncul!
                 if (!hasEvaluatedCurrentTurn && capturedAlternatives.length > 0 && !isCurrentAnswered) {
                     hasEvaluatedCurrentTurn = true;
                     evaluateSpeechAlternatives(capturedAlternatives, capturedAlternatives[0]);
@@ -1585,6 +1423,80 @@
             }, 180);
         }
 
+        function cleanSpeechString(str) {
+            return str.toLowerCase().replace(/[.,!?'"-]/g, '').trim();
+        }
+
+        function evaluateSpeechAlternatives(alternatives, primaryText) {
+            const targetClean = cleanSpeechString(activeQuestion.en);
+            const validPool = (activeQuestion.accept || [targetClean]).map(cleanSpeechString);
+
+            let isMatch = false;
+            for (const alt of alternatives) {
+                const altClean = cleanSpeechString(alt);
+                if (
+                    altClean === targetClean ||
+                    validPool.includes(altClean) ||
+                    altClean.includes(targetClean)
+                ) {
+                    isMatch = true;
+                    break;
+                }
+            }
+
+            processPronunciationResult(primaryText, isMatch);
+        }
+
+        function processPronunciationResult(spokenText, isCorrect) {
+            if (isCurrentAnswered) return;
+
+            const fb = document.getElementById('answer-feedback-banner');
+            const heardEl = document.getElementById('recognized-speech-text');
+            const statusEl = document.getElementById('feedback-status-text');
+
+            fb.classList.remove('hidden');
+            heardEl.textContent = `Kamu mengucapkan: "${spokenText}"`;
+
+            if (isCorrect) {
+                isCurrentAnswered = true;
+                currentScore += 5;
+                refreshScoreBadge();
+
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-900 animate-pop";
+                statusEl.textContent = "🎉 Great! (+5 Poin)";
+
+                document.getElementById('next-question-wrapper').classList.remove('hidden');
+                document.getElementById('skip-question-wrapper').classList.add('hidden');
+
+                playChimeCorrect();
+                speakVoice("Great!", "en-US", 1.0, 1.2);
+            } else {
+                wrongTriesCount++;
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-400 text-rose-900 animate-pop";
+                statusEl.textContent = "😅 Coba lagi! Dengarkan contoh lalu ucapkan kembali.";
+
+                if (wrongTriesCount >= 2) {
+                    document.getElementById('skip-question-wrapper').classList.remove('hidden');
+                }
+
+                playBuzzerWrong();
+                speakVoice("Coba lagi", "id-ID", 1.0, 1.15);
+            }
+        }
+
+        function skipCurrentQuestion() {
+            if (isCurrentAnswered) return;
+            advanceToNextQuestion();
+        }
+
+        function advanceToNextQuestion() {
+            if (currentQuestionIdx < 19) {
+                currentQuestionIdx++;
+                displayCurrentQuestion();
+            } else {
+                displayFinalResultModal();
+            }
+        }
 
         /* ==================== 10. END OF GAME: VICTORY! vs IMPROVE! ==================== */
         function displayFinalResultModal() {
@@ -1667,7 +1579,7 @@
 
         function confirmExitToMenu() {
             closeExitConfirm();
-            window.speechSynthesis.cancel();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             if (speechRecognizer && isMicListening) speechRecognizer.stop();
             navigateToPage(3);
         }
