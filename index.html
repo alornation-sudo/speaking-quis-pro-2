@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaking Quiz Pro - Belajar Pengucapan Bahasa Inggris SD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Jeda animasi pada halaman yang sedang tersembunyi (hemat CPU/GPU Chrome) */
+        section.hidden * {
+            animation-play-state: paused !important;
+        }
+
+        /* ==================== LIGHTWEIGHT GPU ANIMATIONS ==================== */
+        @keyframes sunSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes cloudDrift {
+            from { transform: translateX(-160px); }
+            to { transform: translateX(105vw); }
+        }
+
+        @keyframes dollBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        @keyframes waveArmLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-28deg); }
+        }
+
+        @keyframes waveArmRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(28deg); }
+        }
+
+        @keyframes noteFloat {
+            0% { transform: translateY(0) scale(0.85); opacity: 0; }
+            35% { opacity: 1; }
+            100% { transform: translateY(-65px) scale(1.1); opacity: 0; }
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes micPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        @keyframes waveBar {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        @keyframes popEnter {
+            from { opacity: 0; transform: scale(0.9) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-sun-rays { transform-origin: 60px 60px; animation: sunSpinSlow 30s linear infinite; will-change: transform; }
+        .animate-float { animation: floatGentle 3.6s ease-in-out infinite; will-change: transform; }
+        .animate-doll-left { animation: dollBounce 2.5s ease-in-out infinite; will-change: transform; }
+        .animate-doll-right { animation: dollBounce 2.5s ease-in-out infinite 0.55s; will-change: transform; }
+        .arm-wave-left { transform-origin: 66px 134px; animation: waveArmLeft 1.3s ease-in-out infinite; }
+        .arm-wave-right { transform-origin: 134px 134px; animation: waveArmRight 1.3s ease-in-out infinite; }
+        .animate-twinkle { animation: twinkleStar 2.4s ease-in-out infinite; }
+        .animate-mic-recording { animation: micPulse 1.1s ease-in-out infinite; }
+        .animate-pop { animation: popEnter 0.32s ease-out forwards; }
+
+        .music-note-1 { animation: noteFloat 3.5s ease-out infinite; }
+        .music-note-2 { animation: noteFloat 3.5s ease-out infinite 1.1s; }
+        .music-note-3 { animation: noteFloat 3.5s ease-out infinite 2.2s; }
+
+        .eq-bars span {
+            display: inline-block;
+            width: 5px;
+            height: 24px;
+            border-radius: 999px;
+            background: #ffffff;
+            animation: waveBar 0.6s ease-in-out infinite;
+            will-change: transform;
+        }
+        .eq-bars span:nth-child(2) { animation-delay: 0.12s; }
+        .eq-bars span:nth-child(3) { animation-delay: 0.24s; }
+        .eq-bars span:nth-child(4) { animation-delay: 0.36s; }
+        .eq-bars span:nth-child(5) { animation-delay: 0.18s; }
+
+        /* ==================== PAGE BACKGROUNDS ==================== */
+        .bg-page-welcome {
+            background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 38%, #bae6fd 68%, #86efac 68%, #22c55e 100%);
+        }
+
+        .bg-page-identity {
+            background: linear-gradient(135deg, #fef08a 0%, #7dd3fc 48%, #818cf8 100%);
+        }
+
+        .bg-page-menu {
+            background: linear-gradient(135deg, #fef9c3 0%, #ffedd5 35%, #fce7f3 68%, #e0e7ff 100%);
+        }
+
+        .bg-page-gameplay {
+            background: linear-gradient(180deg, #312e81 0%, #1e1b4b 50%, #0f172a 85%, #064e3b 100%);
+        }
+
+        .btn-3d {
+            transition: transform 0.12s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+        }
+        .btn-3d:hover {
+            transform: translateY(-2px);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .category-card {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full relative text-slate-800">
+
+    <!-- Global Audio Music Control & Mic Status Pill (Top-Left) -->
+    <div class="fixed top-3 left-3 z-50 flex items-center gap-2">
+        <button id="btn-toggle-music" onclick="toggleBackgroundMusic()" class="bg-white hover:bg-indigo-50 text-indigo-950 font-extrabold px-3.5 py-2 rounded-full shadow-md border-2 border-indigo-200 flex items-center gap-2 text-xs sm:text-sm cursor-pointer" title="Nyalakan atau Matikan Musik">
+            <span id="music-status-icon" class="text-base">🎵</span>
+            <span id="music-status-text" class="hidden sm:inline">Musik: ON</span>
+        </button>
+
+        <div id="mic-perm-badge" class="bg-white text-slate-700 font-extrabold px-3 py-2 rounded-full shadow-md border-2 border-slate-200 flex items-center gap-1.5 text-xs">
+            <span id="mic-perm-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="mic-perm-label" class="hidden sm:inline">Mic: Menunggu</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: TAMPILAN AWAL / WELCOME SCREEN                             -->
+    <!-- ===================================================================== -->
+    <section id="page-1" class="bg-page-welcome min-h-screen w-full flex flex-col items-center justify-between relative overflow-hidden px-4 py-6 sm:py-8">
+
+        <!-- Radiant Animated Sun (Top Right) -->
+        <div class="absolute top-4 right-5 sm:top-6 sm:right-14 w-24 h-24 sm:w-32 sm:h-32 pointer-events-none">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+                <g class="animate-sun-rays" stroke="#FDE047" stroke-width="6" stroke-linecap="round">
+                    <line x1="60" y1="6" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="114"/>
+                    <line x1="6" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="114" y2="60"/>
+                    <line x1="21" y1="21" x2="31" y2="31"/><line x1="89" y1="89" x2="99" y2="99"/>
+                    <line x1="99" y1="21" x2="89" y2="31"/><line x1="31" y1="89" x2="21" y2="99"/>
+                </g>
+                <circle cx="60" cy="60" r="32" fill="#FACC15" stroke="#F59E0B" stroke-width="4"/>
+                <circle cx="49" cy="54" r="3.5" fill="#78350F"/>
+                <circle cx="71" cy="54" r="3.5" fill="#78350F"/>
+                <ellipse cx="43" cy="62" rx="4.5" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                <ellipse cx="77" cy="62" rx="4.5" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                <path d="M50 66 Q60 77 70 66" stroke="#78350F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Rainbow Arch Behind Title -->
+        <div class="absolute top-16 sm:top-12 left-1/2 -translate-x-1/2 w-[95vw] max-w-3xl opacity-45 pointer-events-none">
+            <svg viewBox="0 0 600 260" class="w-full h-auto">
+                <path d="M40 250 A260 230 0 0 1 560 250" fill="none" stroke="#EF4444" stroke-width="14"/>
+                <path d="M56 250 A244 214 0 0 1 544 250" fill="none" stroke="#F97316" stroke-width="14"/>
+                <path d="M72 250 A228 200 0 0 1 528 250" fill="none" stroke="#FACC15" stroke-width="14"/>
+                <path d="M88 250 A212 184 0 0 1 512 250" fill="none" stroke="#22C55E" stroke-width="14"/>
+                <path d="M104 250 A196 168 0 0 1 496 250" fill="none" stroke="#3B82F6" stroke-width="14"/>
+                <path d="M120 250 A180 152 0 0 1 480 250" fill="none" stroke="#A855F7" stroke-width="14"/>
+            </svg>
+        </div>
+
+        <!-- Fluffy Drifting Clouds -->
+        <div class="absolute top-14 left-0 w-36 sm:w-44 opacity-90 pointer-events-none" style="animation: cloudDrift 38s linear infinite; will-change: transform;">
+            <svg viewBox="0 0 180 90"><path d="M40 72 H140 A25 25 0 0 0 140 24 A34 34 0 0 0 78 15 A28 28 0 0 0 40 72 Z" fill="#FFFFFF"/></svg>
+        </div>
+
+        <!-- Twinkling Sparkles -->
+        <div class="absolute top-24 left-1/4 text-yellow-200 animate-twinkle pointer-events-none">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        </div>
+        <div class="absolute top-40 right-1/4 text-white animate-twinkle pointer-events-none" style="animation-delay: 1s;">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        </div>
+
+        <!-- Top Title Header -->
+        <div class="z-10 text-center mt-8 sm:mt-4 max-w-2xl mx-auto animate-pop">
+            <div class="inline-flex items-center gap-2 bg-white px-5 py-1.5 rounded-full shadow-md border-2 border-amber-400 mb-3">
+                <span>🎒</span>
+                <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-indigo-700">Aplikasi Belajar Bahasa Inggris Anak SD</span>
+                <span>🌟</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-white tracking-wide leading-tight" style="text-shadow: 0 5px 0 rgba(30,58,138,0.85);">
+                Speaking <span class="text-yellow-300">Quiz</span> <span class="text-pink-200">Pro</span>
+            </h1>
+            <p class="mt-2.5 text-slate-900 font-extrabold text-sm sm:text-lg bg-white/95 px-5 py-2 rounded-2xl inline-block shadow-md border border-white">
+                Dengarkan Suaranya, Ucapkan dengan Mikrofon, dan Raih Skor 100! 🎤✨
+            </p>
+        </div>
+
+        <!-- Center Stage: BONEKA LAKI-LAKI DI KIRI, TOMBOL MULAI DI TENGAH, BONEKA PEREMPUAN DI KANAN -->
+        <div class="z-10 w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4 my-auto px-2 sm:px-6 relative">
+
+            <div class="hidden sm:block absolute left-1/4 -top-6 text-2xl music-note-1 pointer-events-none">🎵</div>
+            <div class="hidden sm:block absolute right-1/4 -top-6 text-2xl music-note-2 pointer-events-none">🎶</div>
+            <div class="hidden sm:block absolute left-1/2 -top-10 text-2xl music-note-3 pointer-events-none">🎼</div>
+
+            <!-- BONEKA LAKI-LAKI DI KIRI -->
+            <div class="flex flex-col items-center animate-doll-left order-2 md:order-1">
+                <div class="bg-white px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold text-blue-700 shadow-md mb-1 border-2 border-blue-200">
+                    Hai Teman! Ayo Main! 👋
+                </div>
+                <svg viewBox="0 0 200 245" class="w-36 h-44 sm:w-48 sm:h-56">
+                    <ellipse cx="100" cy="232" rx="50" ry="10" fill="rgba(0,0,0,0.2)"/>
+                    <rect x="76" y="176" width="18" height="40" rx="8" fill="#1E3A8A"/>
+                    <rect x="106" y="176" width="18" height="40" rx="8" fill="#1E3A8A"/>
+                    <path d="M66 212 h30 a8 8 0 0 1 8 8 v7 h-42 v-7 a8 8 0 0 1 4 -8 z" fill="#EF4444"/>
+                    <rect x="66" y="223" width="38" height="4" rx="2" fill="#FFFFFF"/>
+                    <path d="M102 212 h30 a8 8 0 0 1 8 8 v7 h-42 v-7 a8 8 0 0 1 4 -8 z" fill="#EF4444"/>
+                    <rect x="102" y="223" width="38" height="4" rx="2" fill="#FFFFFF"/>
+                    <g class="arm-wave-left">
+                        <path d="M66 134 Q32 108 36 80" stroke="#FDBA74" stroke-width="15" stroke-linecap="round" fill="none"/>
+                        <circle cx="36" cy="78" r="10.5" fill="#FDBA74"/>
+                    </g>
+                    <path d="M134 134 Q158 156 150 176" stroke="#FDBA74" stroke-width="15" stroke-linecap="round" fill="none"/>
+                    <circle cx="150" cy="178" r="10.5" fill="#FDBA74"/>
+                    <path d="M62 124 C62 114 138 114 138 124 L144 182 L56 182 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="3"/>
+                    <polygon points="100,136 105,148 118,149 108,157 111,170 100,163 89,170 92,157 82,149 95,148" fill="#FACC15"/>
+                    <rect x="90" y="102" width="20" height="18" rx="6" fill="#FDBA74"/>
+                    <circle cx="100" cy="68" r="42" fill="#FED7AA" stroke="#FDBA74" stroke-width="3"/>
+                    <circle cx="57" cy="70" r="8" fill="#FDBA74"/>
+                    <circle cx="143" cy="70" r="8" fill="#FDBA74"/>
+                    <path d="M58 62 C58 24 142 24 142 62 C135 42 65 42 58 62 Z" fill="#451A03"/>
+                    <path d="M61 45 C65 16 135 16 139 45 Z" fill="#F59E0B"/>
+                    <path d="M96 38 L154 44 C154 51 130 53 96 46 Z" fill="#D97706"/>
+                    <circle cx="84" cy="68" r="5.5" fill="#1E293B"/>
+                    <circle cx="86" cy="66" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="116" cy="68" r="5.5" fill="#1E293B"/>
+                    <circle cx="118" cy="66" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="74" cy="78" rx="6.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+                    <ellipse cx="126" cy="78" rx="6.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+                    <path d="M87 82 Q100 98 113 82 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- TOMBOL MULAI DI TENGAH -->
+            <div class="flex flex-col items-center justify-center my-2 order-1 md:order-2">
+                <button id="btn-start-welcome" onclick="handleStartWelcome()" class="btn-3d bg-gradient-to-b from-yellow-300 via-amber-400 to-amber-500 hover:from-yellow-200 hover:to-amber-400 border-4 border-white rounded-full px-12 sm:px-16 py-4 sm:py-5 flex items-center gap-3.5 cursor-pointer group">
+                    <span class="text-2xl sm:text-4xl group-hover:scale-125 transition-transform">🚀</span>
+                    <span style="color: #000000;" class="font-display text-2xl sm:text-4xl font-extrabold tracking-wide uppercase">
+                        Mulai
+                    </span>
+                </button>
+                <span class="mt-3 text-xs sm:text-sm font-extrabold text-slate-900 bg-white/95 px-4 py-1 rounded-full shadow-sm">
+                    Tekan tombol Mulai untuk mengaktifkan Mikrofon & bermain!
+                </span>
+            </div>
+
+            <!-- BONEKA PEREMPUAN DI KANAN -->
+            <div class="flex flex-col items-center animate-doll-right order-3">
+                <div class="bg-white px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold text-pink-600 shadow-md mb-1 border-2 border-pink-200">
+                    Semangat Belajar! ✨
+                </div>
+                <svg viewBox="0 0 200 245" class="w-36 h-44 sm:w-48 sm:h-56">
+                    <ellipse cx="100" cy="232" rx="50" ry="10" fill="rgba(0,0,0,0.2)"/>
+                    <circle cx="50" cy="52" r="19" fill="#78350F"/>
+                    <circle cx="150" cy="52" r="19" fill="#78350F"/>
+                    <circle cx="63" cy="43" r="7.5" fill="#EC4899"/>
+                    <circle cx="137" cy="43" r="7.5" fill="#EC4899"/>
+                    <rect x="78" y="178" width="15" height="38" rx="7" fill="#FED7AA"/>
+                    <rect x="107" y="178" width="15" height="38" rx="7" fill="#FED7AA"/>
+                    <path d="M68 212 h28 a8 8 0 0 1 8 8 v7 h-40 v-7 a8 8 0 0 1 4 -8 z" fill="#EC4899"/>
+                    <path d="M102 212 h28 a8 8 0 0 1 8 8 v7 h-40 v-7 a8 8 0 0 1 4 -8 z" fill="#EC4899"/>
+                    <path d="M66 134 Q42 156 50 176" stroke="#FED7AA" stroke-width="14" stroke-linecap="round" fill="none"/>
+                    <circle cx="50" cy="178" r="9.5" fill="#FED7AA"/>
+                    <g class="arm-wave-right">
+                        <path d="M134 134 Q168 108 164 80" stroke="#FED7AA" stroke-width="14" stroke-linecap="round" fill="none"/>
+                        <circle cx="164" cy="78" r="9.5" fill="#FED7AA"/>
+                    </g>
+                    <path d="M68 122 L132 122 L150 184 L50 184 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M100 164 C100 164 83 151 83 141 A8.5 8.5 0 0 1 100 138 A8.5 8.5 0 0 1 117 141 C117 151 100 164 100 164 Z" fill="#FDE047"/>
+                    <rect x="91" y="102" width="18" height="18" rx="6" fill="#FED7AA"/>
+                    <circle cx="100" cy="68" r="42" fill="#FFEDD5" stroke="#FED7AA" stroke-width="3"/>
+                    <path d="M58 64 C58 22 142 22 142 64 C128 45 110 52 100 42 C90 52 72 45 58 64 Z" fill="#78350F"/>
+                    <circle cx="84" cy="69" r="5.5" fill="#1E293B"/>
+                    <circle cx="86" cy="67" r="2.2" fill="#FFFFFF"/>
+                    <path d="M76 65 L80 67" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="116" cy="69" r="5.5" fill="#1E293B"/>
+                    <circle cx="118" cy="67" r="2.2" fill="#FFFFFF"/>
+                    <path d="M124 65 L120 67" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="74" cy="79" rx="6.5" ry="3.5" fill="#FB7185" opacity="0.75"/>
+                    <ellipse cx="126" cy="79" rx="6.5" ry="3.5" fill="#FB7185" opacity="0.75"/>
+                    <path d="M88 82 Q100 96 112 82 Z" fill="#FB7185" stroke="#BE123C" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Decorative Meadow Flowers at Bottom -->
+        <div class="w-full flex justify-around items-end pointer-events-none text-2xl sm:text-3xl pt-2">
+            <span>🌼</span><span>🌷</span><span>🌻</span><span>🌺</span><span>🌸</span><span>🌼</span>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: FORM IDENTITAS DIRI (NAMA, UMUR, KELAS SAAT INI)           -->
+    <!-- ===================================================================== -->
+    <section id="page-2" class="bg-page-identity min-h-screen w-full hidden flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+
+        <button onclick="navigateToPage(1)" class="fixed top-3 right-3 z-40 bg-white hover:bg-slate-50 text-slate-800 font-extrabold px-4 py-2 rounded-full shadow-md text-xs sm:text-sm cursor-pointer">
+            ⬅️ Kembali
+        </button>
+
+        <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-6 sm:p-8 animate-pop">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-indigo-500 to-sky-400 rounded-full flex items-center justify-center shadow-lg border-4 border-white -mt-14 mb-3">
+                    <span class="text-4xl">🧑‍🎓</span>
+                </div>
+                <span class="inline-block bg-indigo-100 text-indigo-800 font-black text-xs px-3.5 py-1 rounded-full uppercase tracking-wider mb-1">
+                    Data Identitas Pemain
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                    Kenalan Dulu Yuk! 😊
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm font-bold mt-1">
+                    Isi nama, umur, dan kelas kamu saat ini sebelum mulai bermain.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="input-player-name" class="block text-sm font-extrabold text-indigo-950 mb-1">
+                        1. Nama Lengkap / Panggilan <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="input-player-name"
+                        maxlength="30"
+                        placeholder="Contoh: Aisyah Putri / Rizky"
+                        class="w-full px-4 py-3 text-base sm:text-lg font-bold text-slate-800 bg-indigo-50 border-2 border-indigo-200 focus:border-indigo-600 focus:bg-white rounded-2xl outline-none"
+                    />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-player-age" class="block text-sm font-extrabold text-indigo-950 mb-1">
+                            2. Umur (Tahun) <span class="text-rose-500">*</span>
+                        </label>
+                        <select
+                            id="input-player-age"
+                            class="w-full px-4 py-3 text-base sm:text-lg font-bold text-slate-800 bg-indigo-50 border-2 border-indigo-200 focus:border-indigo-600 focus:bg-white rounded-2xl outline-none cursor-pointer"
+                        >
+                            <option value="">-- Pilih Umur --</option>
+                            <option value="6">6 Tahun</option>
+                            <option value="7">7 Tahun</option>
+                            <option value="8">8 Tahun</option>
+                            <option value="9">9 Tahun</option>
+                            <option value="10">10 Tahun</option>
+                            <option value="11">11 Tahun</option>
+                            <option value="12">12 Tahun</option>
+                            <option value="13">13 Tahun</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="input-player-grade" class="block text-sm font-extrabold text-indigo-950 mb-1">
+                            3. Kelas Saat Ini <span class="text-rose-500">*</span>
+                        </label>
+                        <select
+                            id="input-player-grade"
+                            class="w-full px-4 py-3 text-base sm:text-lg font-bold text-slate-800 bg-indigo-50 border-2 border-indigo-200 focus:border-indigo-600 focus:bg-white rounded-2xl outline-none cursor-pointer"
+                        >
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="Kelas 1 SD">Kelas 1 SD</option>
+                            <option value="Kelas 2 SD">Kelas 2 SD</option>
+                            <option value="Kelas 3 SD">Kelas 3 SD</option>
+                            <option value="Kelas 4 SD">Kelas 4 SD</option>
+                            <option value="Kelas 5 SD">Kelas 5 SD</option>
+                            <option value="Kelas 6 SD">Kelas 6 SD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="identity-error-box" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-center">
+                    ⚠️ Mohon lengkapi Nama, Umur, dan Kelas saat ini terlebih dahulu ya!
+                </div>
+
+                <button onclick="submitPlayerIdentity()" class="btn-3d w-full mt-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 border-2 border-indigo-300 rounded-2xl py-4 px-6 flex items-center justify-center gap-3 cursor-pointer">
+                    <span style="color: #FFFFFF;" class="font-display text-xl sm:text-2xl font-bold tracking-wide">
+                        Selanjutnya
+                    </span>
+                    <span style="color: #FFFFFF;" class="text-xl">➡️</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 3: PILIHAN 8 GAMES                                            -->
+    <!-- ===================================================================== -->
+    <section id="page-3" class="bg-page-menu min-h-screen w-full hidden flex-col items-center px-4 py-14 sm:py-10">
+        <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-3 mb-6 bg-white px-5 py-3.5 rounded-3xl shadow-md border-2 border-amber-200">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow">
+                    🏅
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-xl font-extrabold text-indigo-950">
+                        Halo, <span id="badge-name" class="text-pink-600">Siswa</span>! 👋
+                    </h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">
+                        Umur: <span id="badge-age" class="text-indigo-700">-</span> Tahun • <span id="badge-grade" class="text-emerald-700">-</span>
+                    </p>
+                </div>
+            </div>
+            <button onclick="navigateToPage(2)" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm border border-amber-300 cursor-pointer">
+                ✏️ Ubah Identitas
+            </button>
+        </div>
+
+        <div class="text-center max-w-2xl mb-7">
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-950">
+                Pilih Tema Permainan 🎮
+            </h1>
+            <p class="text-slate-700 font-bold text-sm sm:text-base mt-1">
+                Tersedia 8 tema seru. Setiap tema berisi 20 soal pengucapan Bahasa Inggris!
+            </p>
+        </div>
+
+        <div id="categories-container" class="w-full max-w-6xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-8">
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 4: HALAMAN GAMEPLAY KUIS                                      -->
+    <!-- ===================================================================== -->
+    <section id="page-4" class="bg-page-gameplay min-h-screen w-full hidden flex-col justify-between px-3 sm:px-6 py-4 text-white relative overflow-hidden">
+
+        <!-- TOP HUD BAR -->
+        <header class="z-20 w-full max-w-5xl mx-auto flex items-center justify-between gap-2 pt-10 sm:pt-2">
+            <button onclick="openExitConfirm()" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                <span>🏠</span>
+                <span class="hidden sm:inline">Pilih Game</span>
+            </button>
+
+            <div class="bg-white/15 border border-white/25 px-4 py-1.5 rounded-2xl text-center">
+                <p id="hud-category-name" class="text-xs sm:text-sm font-extrabold text-amber-300 uppercase tracking-wider">
+                    Tema Game
+                </p>
+                <p class="text-xs sm:text-sm font-bold text-white">
+                    Soal <span id="hud-question-num" class="text-cyan-300 font-black">1</span> dari 20
+                </p>
+            </div>
+
+            <div id="hud-score-box" class="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 px-4 sm:px-5 py-2 rounded-2xl shadow-lg border-2 border-white flex items-center gap-2 transition-transform duration-150">
+                <span class="text-lg sm:text-2xl">⭐</span>
+                <div class="leading-none">
+                    <span class="block text-[10px] font-black uppercase tracking-wider text-amber-950">Poin</span>
+                    <span id="hud-score-value" class="font-display text-xl sm:text-2xl font-extrabold">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="z-20 w-full max-w-2xl mx-auto my-2.5">
+            <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden p-0.5 border border-white/20">
+                <div id="hud-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 rounded-full transition-all duration-300" style="width: 5%;"></div>
+            </div>
+        </div>
+
+        <!-- MAIN QUIZ CARD -->
+        <main class="z-20 w-full max-w-2xl mx-auto my-auto">
+            <div class="bg-white text-slate-800 rounded-3xl shadow-2xl border-4 border-indigo-300 p-5 sm:p-8 text-center relative">
+
+                <div id="q-visual-container" class="w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-3 bg-gradient-to-b from-sky-50 to-indigo-100 rounded-3xl border-2 border-indigo-200 flex items-center justify-center p-3">
+                </div>
+
+                <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                    Dengarkan & Ulangi dengan Mikrofon:
+                </span>
+
+                <h2 id="q-english-text" class="font-display text-3xl sm:text-5xl font-bold text-indigo-950 tracking-wide mb-1">
+                    Apple
+                </h2>
+
+                <p id="q-phonetic-text" class="text-sm sm:text-base font-bold text-pink-600 mb-1">
+                    /ˈæp.əl/
+                </p>
+
+                <p id="q-indonesian-text" class="text-sm sm:text-base font-extrabold text-slate-600 bg-slate-100 inline-block px-4 py-1 rounded-xl mb-5">
+                    Artinya: Apel
+                </p>
+
+                <!-- LISTEN & MICROPHONE BUTTONS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
+                    <button id="btn-play-example" onclick="pronounceCurrentTarget()" class="btn-3d bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-white rounded-2xl py-3.5 px-5 flex items-center justify-center gap-2.5 font-extrabold text-base sm:text-lg cursor-pointer">
+                        <span class="text-2xl">🔊</span>
+                        <span>Dengarkan Contoh</span>
+                    </button>
+
+                    <button id="btn-record-mic" onclick="activateMicrophone()" class="btn-3d bg-gradient-to-b from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white rounded-2xl py-3.5 px-5 flex items-center justify-center gap-2.5 font-extrabold text-base sm:text-lg cursor-pointer">
+                        <span class="text-2xl">🎤</span>
+                        <span id="mic-button-label">Ucapkan (Mic)</span>
+                    </button>
+                </div>
+
+                <!-- Active Microphone Equalizer Banner + Real-Time Volume Meter -->
+                <div id="mic-active-banner" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 mb-4 flex flex-col items-center">
+                    <div class="eq-bars flex items-center gap-1.5 h-8 px-4 py-1 bg-rose-500 rounded-full mb-1.5">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="w-48 h-2 bg-rose-200 rounded-full overflow-hidden mb-1.5">
+                        <div id="mic-volume-bar" class="h-full bg-emerald-500 transition-all duration-100" style="width: 5%;"></div>
+                    </div>
+                    <p id="mic-live-interim" class="text-rose-700 font-extrabold text-xs sm:text-sm">
+                        Mikrofon aktif! Ucapkan dengan jelas dekat mikrofon...
+                    </p>
+                </div>
+
+                <!-- Feedback Result Banner -->
+                <div id="answer-feedback-banner" class="hidden rounded-2xl p-3.5 mb-4 border-2">
+                    <p id="recognized-speech-text" class="text-xs sm:text-sm font-bold text-slate-600 mb-1">
+                        Suara terdeteksi: "..."
+                    </p>
+                    <p id="feedback-status-text" class="font-display text-xl sm:text-2xl font-bold">
+                        Great! (+5 Poin)
+                    </p>
+                </div>
+
+                <!-- Tombol LANJUT -->
+                <div id="next-question-wrapper" class="hidden mt-3 animate-pop">
+                    <button id="btn-next-question" onclick="advanceToNextQuestion()" class="btn-3d w-full bg-gradient-to-b from-lime-300 via-emerald-400 to-green-500 hover:from-lime-200 hover:to-green-400 border-3 border-emerald-700 rounded-2xl py-3.5 px-6 flex items-center justify-center gap-2.5 cursor-pointer">
+                        <span style="color: #000000;" class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide">
+                            Lanjut
+                        </span>
+                        <span style="color: #000000;" class="text-xl font-black">➡️</span>
+                    </button>
+                </div>
+
+                <!-- Skip Option after 2 incorrect tries -->
+                <div id="skip-question-wrapper" class="hidden mt-3">
+                    <button onclick="skipCurrentQuestion()" class="text-xs font-extrabold text-slate-400 hover:text-slate-600 underline cursor-pointer">
+                        Lewati soal ini (0 poin) ⏭️
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="z-20 text-center text-xs sm:text-sm text-indigo-200 font-bold py-2">
+            Pemain: <span id="footer-player-info" class="text-white">-</span> • Jawaban benar bernilai +5 Poin
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL HASIL AKHIR: VICTORY! (POIN 100) / IMPROVE! (POIN < 100)        -->
+    <!-- ===================================================================== -->
+    <div id="final-result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4">
+        <div id="final-result-card" class="w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-4 relative overflow-hidden animate-pop">
+            <div id="final-result-emblem" class="w-52 h-36 mx-auto mb-2 flex items-center justify-center"></div>
+            <h1 id="final-result-heading" class="font-display text-4xl sm:text-6xl font-extrabold tracking-wider uppercase mb-2">
+                VICTORY!
+            </h1>
+            <p id="final-result-desc" class="text-sm sm:text-base font-bold mb-4">
+                Luar biasa! Kamu berhasil meraih skor sempurna!
+            </p>
+            <div class="bg-black/40 rounded-2xl p-4 mb-6 border border-white/20">
+                <p class="text-xs uppercase tracking-widest font-extrabold opacity-80">Skor Akhir Kamu</p>
+                <p class="font-display text-4xl sm:text-5xl font-extrabold text-yellow-300 my-1">
+                    <span id="final-score-number">100</span> <span class="text-xl text-white">/ 100</span>
+                </p>
+                <p id="final-student-summary" class="text-xs sm:text-sm font-bold text-white/90">
+                    Nama • Umur • Kelas
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="restartSameGame()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-950 font-display text-lg font-extrabold py-3.5 px-5 rounded-2xl cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+                <button onclick="backToGameMenu()" class="btn-3d bg-white hover:bg-slate-100 text-indigo-950 font-display text-lg font-extrabold py-3.5 px-5 rounded-2xl cursor-pointer">
+                    🎮 Pilih Game Lain
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Exit Confirmation Dialog -->
+    <div id="exit-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border-4 border-amber-400 animate-pop">
+            <div class="text-4xl mb-2">🤔</div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Kembali ke Menu Game?</h3>
+            <p class="text-sm font-semibold text-slate-600 mb-5">Poin permainan saat ini akan direset jika kamu keluar sebelum soal ke-20.</p>
+            <div class="flex gap-3">
+                <button onclick="closeExitConfirm()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 rounded-xl cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="confirmExitToMenu()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 rounded-xl cursor-pointer">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: LIGHTWEIGHT AUDIO, 160 SOAL, & SPEECH RECOGNITION         -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ==================== 1. APPLICATION STATE ==================== */
+        let currentPage = 1;
+        let playerIdentity = { name: "", age: "", grade: "" };
+        let selectedCategoryKey = null;
+        let currentQuestionIdx = 0;
+        let currentScore = 0;
+        let wrongTriesCount = 0;
+        let isCurrentAnswered = false;
+        let isMicListening = false;
+        let activeQuestion = null;
+
+        /* ==================== 2. MICROPHONE PERMISSION & LIGHTWEIGHT METER ==================== */
+        let persistentMicStream = null;
+        let analyserNode = null;
+        let volumeTimer = null;
+        let volumeDataArray = null;
+
+        function updateMicBadgeUI(status) {
+            const dot = document.getElementById('mic-perm-dot');
+            const label = document.getElementById('mic-perm-label');
+            if (!dot || !label) return;
+
+            if (status === 'granted') {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                label.textContent = "Mic: Siap";
+            } else if (status === 'denied') {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+                label.textContent = "Mic: Diblokir";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+                label.textContent = "Mic: Menunggu";
+            }
+        }
+
+        async function requestInitialMicrophonePermission() {
+            if (persistentMicStream && persistentMicStream.active) {
+                updateMicBadgeUI('granted');
+                return true;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                updateMicBadgeUI('denied');
+                return false;
+            }
+
+            try {
+                persistentMicStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        channelCount: 1
+                    }
+                });
+
+                updateMicBadgeUI('granted');
+
+                ensureAudioContext();
+                const source = audioCtx.createMediaStreamSource(persistentMicStream);
+                analyserNode = audioCtx.createAnalyser();
+                analyserNode.fftSize = 64; // Ukuran FFT kecil = sangat ringan di CPU Chrome
+                volumeDataArray = new Uint8Array(analyserNode.frequencyBinCount);
+                source.connect(analyserNode);
+
+                return true;
+            } catch (err) {
+                updateMicBadgeUI('denied');
+                return false;
+            }
+        }
+
+        function startVolumeMeter() {
+            if (!analyserNode || volumeTimer) return;
+            const volBar = document.getElementById('mic-volume-bar');
+
+            // Update setiap 120ms (jauh lebih ringan dibanding 60fps requestAnimationFrame)
+            volumeTimer = setInterval(() => {
+                if (!isMicListening) return;
+                analyserNode.getByteFrequencyData(volumeDataArray);
+                let sum = 0;
+                for (let i = 0; i < volumeDataArray.length; i++) {
+                    sum += volumeDataArray[i];
+                }
+                const pct = Math.min(100, Math.max(8, Math.round((sum / volumeDataArray.length) * 2.2)));
+                if (volBar) volBar.style.width = `${pct}%`;
+            }, 120);
+        }
+
+        function stopVolumeMeter() {
+            if (volumeTimer) {
+                clearInterval(volumeTimer);
+                volumeTimer = null;
+            }
+            const volBar = document.getElementById('mic-volume-bar');
+            if (volBar) volBar.style.width = '5%';
+        }
+
+        /* ==================== 3. DUAL WEB AUDIO BGM & SFX ENGINE ==================== */
+        let audioCtx = null;
+        let isMusicOn = true;
+        let bgmTimer = null;
+        let currentBgmTrack = 'none';
+        let stepCounter = 0;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSynthNote(freq, duration, waveType = 'triangle', gainLevel = 0.07, delay = 0) {
+            if (!audioCtx) ensureAudioContext();
+            if (!audioCtx || freq <= 0) return;
+
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = waveType;
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gainNode.gain.setValueAtTime(0.0001, startTime);
+            gainNode.gain.exponentialRampToValueAtTime(gainLevel, startTime + 0.025);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.03);
+        }
+
+        const WELCOME_MELODY = [
+            523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+            523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33
+        ];
+
+        const GAMEPLAY_MELODY = [
+            392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33,
+            440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 587.33, 493.88
+        ];
+
+        function startBgmTrack(trackName) {
+            currentBgmTrack = trackName;
+            stopBgmTrack();
+            if (!isMusicOn) return;
+
+            ensureAudioContext();
+            stepCounter = 0;
+            const intervalMs = trackName === 'welcome' ? 340 : 420;
+            const notes = trackName === 'welcome' ? WELCOME_MELODY : GAMEPLAY_MELODY;
+            const oscWave = trackName === 'welcome' ? 'triangle' : 'sine';
+
+            bgmTimer = setInterval(() => {
+                if (!isMusicOn || isMicListening || document.hidden) return;
+                const freq = notes[stepCounter % notes.length];
+                playSynthNote(freq, 0.26, oscWave, 0.045);
+                if (stepCounter % 4 === 0) {
+                    playSynthNote(freq / 2, 0.42, 'sine', 0.03);
+                }
+                stepCounter++;
+            }, intervalMs);
+        }
+
+        function stopBgmTrack() {
+            if (bgmTimer) {
+                clearInterval(bgmTimer);
+                bgmTimer = null;
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            isMusicOn = !isMusicOn;
+            const iconEl = document.getElementById('music-status-icon');
+            const textEl = document.getElementById('music-status-text');
+            if (isMusicOn) {
+                iconEl.textContent = '🎵';
+                textEl.textContent = 'Musik: ON';
+                if (currentBgmTrack !== 'none') startBgmTrack(currentBgmTrack);
+            } else {
+                iconEl.textContent = '🔇';
+                textEl.textContent = 'Musik: OFF';
+                stopBgmTrack();
+            }
+        }
+
+        function playChimeCorrect() {
+            ensureAudioContext();
+            playSynthNote(523.25, 0.14, 'triangle', 0.15, 0.00);
+            playSynthNote(659.25, 0.14, 'triangle', 0.15, 0.11);
+            playSynthNote(783.99, 0.14, 'triangle', 0.15, 0.22);
+            playSynthNote(1046.50, 0.35, 'triangle', 0.18, 0.33);
+        }
+
+        function playBuzzerWrong() {
+            ensureAudioContext();
+            playSynthNote(311.13, 0.22, 'sawtooth', 0.09, 0.00);
+            playSynthNote(277.18, 0.34, 'sawtooth', 0.09, 0.18);
+        }
+
+        function playFanfareVictory() {
+            ensureAudioContext();
+            const freqs = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const times = [0.00, 0.14, 0.28, 0.42, 0.65, 0.82];
+            const durs  = [0.13, 0.13, 0.13, 0.20, 0.15, 0.60];
+            freqs.forEach((f, idx) => playSynthNote(f, durs[idx], 'triangle', 0.20, times[idx]));
+        }
+
+        function playFanfareImprove() {
+            ensureAudioContext();
+            playSynthNote(440.00, 0.18, 'triangle', 0.14, 0.00);
+            playSynthNote(523.25, 0.18, 'triangle', 0.14, 0.18);
+            playSynthNote(659.25, 0.40, 'triangle', 0.16, 0.36);
+        }
+
+        /* ==================== 4. SPEECH SYNTHESIS (TTS) ==================== */
+        function speakVoice(text, lang = 'en-US', rate = 0.90, pitch = 1.06) {
+            if (!('speechSynthesis' in window) || isMicListening) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = lang;
+            utter.rate = rate;
+            utter.pitch = pitch;
+            window.speechSynthesis.speak(utter);
+        }
+
+        /* ==================== 5. NATURAL VECTOR ICONS FOR 8 CATEGORIES ==================== */
+        const NATURAL_CATEGORY_ICONS = {
+            alphabet: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <rect x="14" y="16" width="48" height="48" rx="12" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+                    <text x="38" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="27">A</text>
+                    <rect x="68" y="22" width="48" height="48" rx="12" fill="#3B82F6" stroke="#1E40AF" stroke-width="2.5"/>
+                    <text x="92" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="27">B</text>
+                    <rect x="41" y="58" width="50" height="50" rx="12" fill="#FACC15" stroke="#A16207" stroke-width="2.5"/>
+                    <text x="66" y="92" text-anchor="middle" fill="#1E293B" font-family="Fredoka" font-weight="700" font-size="28">C</text>
+                </svg>`,
+            numbers: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <rect x="18" y="22" width="8" height="82" rx="4" fill="#92400E"/>
+                    <rect x="104" y="22" width="8" height="82" rx="4" fill="#92400E"/>
+                    <rect x="12" y="98" width="106" height="10" rx="5" fill="#78350F"/>
+                    <line x1="24" y1="38" x2="106" y2="38" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="24" y1="62" x2="106" y2="62" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="24" y1="84" x2="106" y2="84" stroke="#CBD5E1" stroke-width="4"/>
+                    <ellipse cx="44" cy="38" rx="10" ry="9" fill="#10B981" stroke="#047857" stroke-width="2"/>
+                    <ellipse cx="42" cy="62" rx="10" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                    <ellipse cx="64" cy="62" rx="10" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                    <ellipse cx="42" cy="84" rx="10" ry="9" fill="#8B5CF6" stroke="#5B21B6" stroke-width="2"/>
+                    <ellipse cx="64" cy="84" rx="10" ry="9" fill="#8B5CF6" stroke="#5B21B6" stroke-width="2"/>
+                    <ellipse cx="86" cy="84" rx="10" ry="9" fill="#8B5CF6" stroke="#5B21B6" stroke-width="2"/>
+                </svg>`,
+            colors: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <path d="M64 16 C34 16 14 36 14 62 C14 86 36 104 62 104 C72 104 78 96 76 87 C74 80 80 75 88 75 L98 75 C109 75 116 66 116 56 C116 32 92 16 64 16 Z" fill="#FDE68A" stroke="#B45309" stroke-width="3"/>
+                    <circle cx="42" cy="44" r="9.5" fill="#EF4444"/>
+                    <circle cx="66" cy="33" r="9.5" fill="#3B82F6"/>
+                    <circle cx="90" cy="46" r="9.5" fill="#10B981"/>
+                    <circle cx="38" cy="70" r="9.5" fill="#A855F7"/>
+                    <circle cx="60" cy="85" r="7.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+                    <path d="M84 96 L114 26" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M111 32 L119 16 C123 20 121 30 115 34 Z" fill="#EC4899"/>
+                </svg>`,
+            fruits: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <path d="M46 42 C26 42 18 60 22 82 C26 100 40 106 48 102 C56 106 70 100 74 82 C78 60 70 42 46 42 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+                    <path d="M48 42 Q48 26 56 22" stroke="#78350F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M50 32 Q68 22 70 36 Q56 40 50 32 Z" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>
+                    <circle cx="88" cy="78" r="24" fill="#F97316" stroke="#C2410C" stroke-width="2.5"/>
+                    <circle cx="88" cy="78" r="18" fill="#FDBA74"/>
+                </svg>`,
+            animals: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <circle cx="65" cy="64" r="44" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+                    <circle cx="38" cy="34" r="11" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+                    <circle cx="92" cy="34" r="11" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+                    <circle cx="65" cy="66" r="31" fill="#FDE68A"/>
+                    <circle cx="53" cy="60" r="4.5" fill="#1E293B"/>
+                    <circle cx="77" cy="60" r="4.5" fill="#1E293B"/>
+                    <polygon points="59,70 71,70 65,78" fill="#78350F"/>
+                    <path d="M65 78 V84 M55 83 Q65 91 75 83" stroke="#78350F" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>`,
+            plants: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <polygon points="44,78 86,78 80,110 50,110" fill="#EA580C" stroke="#9A3412" stroke-width="2.5"/>
+                    <rect x="40" y="72" width="50" height="8" rx="4" fill="#F97316" stroke="#9A3412" stroke-width="2.5"/>
+                    <path d="M65 72 V42" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M65 60 Q43 51 41 64 Q54 68 65 60 Z" fill="#22C55E"/>
+                    <path d="M65 54 Q87 45 89 58 Q76 62 65 54 Z" fill="#22C55E"/>
+                    <circle cx="65" cy="34" r="19" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+                    <circle cx="65" cy="34" r="9.5" fill="#78350F"/>
+                </svg>`,
+            body: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <rect x="47" y="54" width="36" height="40" rx="15" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                    <rect x="47" y="24" width="7.5" height="34" rx="3.7" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+                    <rect x="56.5" y="18" width="7.5" height="38" rx="3.7" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+                    <rect x="66" y="21" width="7.5" height="36" rx="3.7" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+                    <rect x="75.5" y="29" width="7.5" height="30" rx="3.7" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+                    <path d="M47 68 L32 56 C28 52 34 46 39 50 L49 60" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="49" y="92" width="32" height="14" rx="5" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+                </svg>`,
+            greetings: `
+                <svg viewBox="0 0 130 120" class="w-24 h-22">
+                    <path d="M18 24 H84 A12 12 0 0 1 96 36 V60 A12 12 0 0 1 84 72 H44 L26 86 V72 H18 A12 12 0 0 1 6 60 V36 A12 12 0 0 1 18 24 Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5"/>
+                    <text x="51" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka" font-weight="700" font-size="20">HELLO!</text>
+                    <path d="M56 64 H108 A10 10 0 0 1 118 74 V92 A10 10 0 0 1 108 102 H101 V112 L88 102 H56 A10 10 0 0 1 46 92 V74 A10 10 0 0 1 56 64 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                    <text x="82" y="88" text-anchor="middle" fill="#1E293B" font-family="Fredoka" font-weight="700" font-size="16">HI! 👋</text>
+                </svg>`
+        };
+
+        /* ==================== 6. 8 GAMES x 20 UNIQUE QUESTIONS (160 TOTAL) ==================== */
+        const GAME_CATEGORIES = {
+            alphabet: {
+                title: "Abjad (Alphabet)",
+                badgeBg: "bg-red-50",
+                pillGrad: "from-red-500 to-rose-600",
+                questions: [
+                    { en: "Apple", ph: "/ˈæp.əl/", id: "Huruf A - Apel", icon: "🍎", accept: ["apple", "a"] },
+                    { en: "Ball", ph: "/bɔːl/", id: "Huruf B - Bola", icon: "⚽", accept: ["ball", "b"] },
+                    { en: "Cat", ph: "/kæt/", id: "Huruf C - Kucing", icon: "🐱", accept: ["cat", "c"] },
+                    { en: "Dog", ph: "/dɒɡ/", id: "Huruf D - Anjing", icon: "🐶", accept: ["dog", "d"] },
+                    { en: "Elephant", ph: "/ˈel.ɪ.fənt/", id: "Huruf E - Gajah", icon: "🐘", accept: ["elephant", "e"] },
+                    { en: "Fish", ph: "/fɪʃ/", id: "Huruf F - Ikan", icon: "🐟", accept: ["fish", "f"] },
+                    { en: "Goat", ph: "/ɡəʊt/", id: "Huruf G - Kambing", icon: "🐐", accept: ["goat", "g"] },
+                    { en: "Hat", ph: "/hæt/", id: "Huruf H - Topi", icon: "🎩", accept: ["hat", "h"] },
+                    { en: "Ice cream", ph: "/ˈaɪs ˌkriːm/", id: "Huruf I - Es Krim", icon: "🍦", accept: ["ice cream", "ice", "i"] },
+                    { en: "Juice", ph: "/dʒuːs/", id: "Huruf J - Jus Buah", icon: "🧃", accept: ["juice", "j"] },
+                    { en: "Kite", ph: "/kaɪt/", id: "Huruf K - Layang-layang", icon: "🪁", accept: ["kite", "k"] },
+                    { en: "Lion", ph: "/ˈlaɪ.ən/", id: "Huruf L - Singa", icon: "🦁", accept: ["lion", "l"] },
+                    { en: "Monkey", ph: "/ˈmʌŋ.ki/", id: "Huruf M - Monyet", icon: "🐒", accept: ["monkey", "m"] },
+                    { en: "Nest", ph: "/nest/", id: "Huruf N - Sarang Burung", icon: "🪺", accept: ["nest", "n"] },
+                    { en: "Orange", ph: "/ˈɒr.ɪndʒ/", id: "Huruf O - Jeruk", icon: "🍊", accept: ["orange", "o"] },
+                    { en: "Pencil", ph: "/ˈpen.səl/", id: "Huruf P - Pensil", icon: "✏️", accept: ["pencil", "p"] },
+                    { en: "Queen", ph: "/kwiːn/", id: "Huruf Q - Ratu", icon: "👑", accept: ["queen", "q"] },
+                    { en: "Rabbit", ph: "/ˈræb.ɪt/", id: "Huruf R - Kelinci", icon: "🐰", accept: ["rabbit", "r"] },
+                    { en: "Sun", ph: "/sʌn/", id: "Huruf S - Matahari", icon: "☀️", accept: ["sun", "son", "s"] },
+                    { en: "Tiger", ph: "/ˈtaɪ.ɡər/", id: "Huruf T - Harimau", icon: "🐯", accept: ["tiger", "t"] }
+                ]
+            },
+            numbers: {
+                title: "Angka (Numbers)",
+                badgeBg: "bg-emerald-50",
+                pillGrad: "from-emerald-500 to-teal-600",
+                questions: [
+                    { en: "One", ph: "/wʌn/", id: "Angka 1 (Satu)", icon: "1️⃣", accept: ["one", "1", "won"] },
+                    { en: "Two", ph: "/tuː/", id: "Angka 2 (Dua)", icon: "2️⃣", accept: ["two", "2", "to", "too"] },
+                    { en: "Three", ph: "/θriː/", id: "Angka 3 (Tiga)", icon: "3️⃣", accept: ["three", "3", "tree"] },
+                    { en: "Four", ph: "/fɔːr/", id: "Angka 4 (Empat)", icon: "4️⃣", accept: ["four", "4", "for"] },
+                    { en: "Five", ph: "/faɪv/", id: "Angka 5 (Lima)", icon: "5️⃣", accept: ["five", "5"] },
+                    { en: "Six", ph: "/sɪks/", id: "Angka 6 (Enam)", icon: "6️⃣", accept: ["six", "6"] },
+                    { en: "Seven", ph: "/ˈsev.ən/", id: "Angka 7 (Tujuh)", icon: "7️⃣", accept: ["seven", "7"] },
+                    { en: "Eight", ph: "/eɪt/", id: "Angka 8 (Delapan)", icon: "8️⃣", accept: ["eight", "8", "ate"] },
+                    { en: "Nine", ph: "/naɪn/", id: "Angka 9 (Sembilan)", icon: "9️⃣", accept: ["nine", "9"] },
+                    { en: "Ten", ph: "/ten/", id: "Angka 10 (Sepuluh)", icon: "🔟", accept: ["ten", "10"] },
+                    { en: "Eleven", ph: "/ɪˈlev.ən/", id: "Angka 11 (Sebelas)", icon: "11", accept: ["eleven", "11"] },
+                    { en: "Twelve", ph: "/twelv/", id: "Angka 12 (Dua Belas)", icon: "12", accept: ["twelve", "12"] },
+                    { en: "Thirteen", ph: "/ˌθɜːˈtiːn/", id: "Angka 13 (Tiga Belas)", icon: "13", accept: ["thirteen", "13"] },
+                    { en: "Fourteen", ph: "/ˌfɔːˈtiːn/", id: "Angka 14 (Empat Belas)", icon: "14", accept: ["fourteen", "14"] },
+                    { en: "Fifteen", ph: "/ˌfɪfˈtiːn/", id: "Angka 15 (Lima Belas)", icon: "15", accept: ["fifteen", "15"] },
+                    { en: "Sixteen", ph: "/ˌsɪkˈstiːn/", id: "Angka 16 (Enam Belas)", icon: "16", accept: ["sixteen", "16"] },
+                    { en: "Seventeen", ph: "/ˌsev.ənˈtiːn/", id: "Angka 17 (Tujuh Belas)", icon: "17", accept: ["seventeen", "17"] },
+                    { en: "Eighteen", ph: "/ˌeɪˈtiːn/", id: "Angka 18 (Delapan Belas)", icon: "18", accept: ["eighteen", "18"] },
+                    { en: "Nineteen", ph: "/ˌnaɪnˈtiːn/", id: "Angka 19 (Sembilan Belas)", icon: "19", accept: ["nineteen", "19"] },
+                    { en: "Twenty", ph: "/ˈtwen.ti/", id: "Angka 20 (Dua Puluh)", icon: "20", accept: ["twenty", "20"] }
+                ]
+            },
+            colors: {
+                title: "Warna (Colors)",
+                badgeBg: "bg-amber-50",
+                pillGrad: "from-amber-500 to-orange-600",
+                questions: [
+                    { en: "Red", ph: "/red/", id: "Warna Merah", swatch: "#EF4444", accept: ["red", "read"] },
+                    { en: "Blue", ph: "/bluː/", id: "Warna Biru", swatch: "#3B82F6", accept: ["blue", "blew"] },
+                    { en: "Yellow", ph: "/ˈjel.əʊ/", id: "Warna Kuning", swatch: "#FACC15", accept: ["yellow"] },
+                    { en: "Green", ph: "/ɡriːn/", id: "Warna Hijau", swatch: "#22C55E", accept: ["green"] },
+                    { en: "Orange", ph: "/ˈɒr.ɪndʒ/", id: "Warna Oranye", swatch: "#F97316", accept: ["orange"] },
+                    { en: "Purple", ph: "/ˈpɜː.pəl/", id: "Warna Ungu", swatch: "#A855F7", accept: ["purple"] },
+                    { en: "Pink", ph: "/pɪŋk/", id: "Warna Merah Muda", swatch: "#EC4899", accept: ["pink"] },
+                    { en: "Black", ph: "/blæk/", id: "Warna Hitam", swatch: "#1E293B", accept: ["black"] },
+                    { en: "White", ph: "/waɪt/", id: "Warna Putih", swatch: "#FFFFFF", accept: ["white"] },
+                    { en: "Brown", ph: "/braʊn/", id: "Warna Cokelat", swatch: "#78350F", accept: ["brown"] },
+                    { en: "Grey", ph: "/ɡreɪ/", id: "Warna Abu-abu", swatch: "#94A3B8", accept: ["grey", "gray"] },
+                    { en: "Gold", ph: "/ɡəʊld/", id: "Warna Emas", swatch: "#EAB308", accept: ["gold"] },
+                    { en: "Silver", ph: "/ˈsɪl.vər/", id: "Warna Perak", swatch: "#CBD5E1", accept: ["silver"] },
+                    { en: "Light blue", ph: "/laɪt bluː/", id: "Warna Biru Muda", swatch: "#7DD3FC", accept: ["light blue"] },
+                    { en: "Dark green", ph: "/dɑːk ɡriːn/", id: "Warna Hijau Tua", swatch: "#15803D", accept: ["dark green"] },
+                    { en: "Sky blue", ph: "/skaɪ bluː/", id: "Warna Biru Langit", swatch: "#38BDF8", accept: ["sky blue"] },
+                    { en: "Cream", ph: "/kriːm/", id: "Warna Krem", swatch: "#FEF3C7", accept: ["cream"] },
+                    { en: "Navy", ph: "/ˈneɪ.vi/", id: "Warna Biru Dongker", swatch: "#1E3A8A", accept: ["navy"] },
+                    { en: "Maroon", ph: "/məˈruːn/", id: "Warna Merah Marun", swatch: "#881337", accept: ["maroon"] },
+                    { en: "Rainbow", ph: "/ˈreɪn.bəʊ/", id: "Pelangi Warna-warni", icon: "🌈", accept: ["rainbow"] }
+                ]
+            },
+            fruits: {
+                title: "Buah-buahan (Fruits)",
+                badgeBg: "bg-orange-50",
+                pillGrad: "from-orange-500 to-red-600",
+                questions: [
+                    { en: "Apple", ph: "/ˈæp.əl/", id: "Buah Apel", icon: "🍎", accept: ["apple"] },
+                    { en: "Banana", ph: "/bəˈnɑː.nə/", id: "Buah Pisang", icon: "🍌", accept: ["banana"] },
+                    { en: "Orange", ph: "/ˈɒr.ɪndʒ/", id: "Buah Jeruk", icon: "🍊", accept: ["orange"] },
+                    { en: "Mango", ph: "/ˈmæŋ.ɡəʊ/", id: "Buah Mangga", icon: "🥭", accept: ["mango"] },
+                    { en: "Grape", ph: "/ɡreɪp/", id: "Buah Anggur", icon: "🍇", accept: ["grape", "grapes"] },
+                    { en: "Watermelon", ph: "/ˈwɔː.təˌmel.ən/", id: "Buah Semangka", icon: "🍉", accept: ["watermelon"] },
+                    { en: "Strawberry", ph: "/ˈstrɔː.bər.i/", id: "Buah Stroberi", icon: "🍓", accept: ["strawberry"] },
+                    { en: "Pineapple", ph: "/ˈpaɪnˌæp.əl/", id: "Buah Nanas", icon: "🍍", accept: ["pineapple"] },
+                    { en: "Papaya", ph: "/pəˈpaɪ.ə/", id: "Buah Pepaya", icon: "🍈", accept: ["papaya"] },
+                    { en: "Avocado", ph: "/ˌæv.əˈkɑː.dəʊ/", id: "Buah Alpukat", icon: "🥑", accept: ["avocado"] },
+                    { en: "Cherry", ph: "/ˈtʃer.i/", id: "Buah Ceri", icon: "🍒", accept: ["cherry"] },
+                    { en: "Lemon", ph: "/ˈlem.ən/", id: "Buah Lemon", icon: "🍋", accept: ["lemon"] },
+                    { en: "Coconut", ph: "/ˈkəʊ.kə.nʌt/", id: "Buah Kelapa", icon: "🥥", accept: ["coconut"] },
+                    { en: "Peach", ph: "/piːtʃ/", id: "Buah Persik", icon: "🍑", accept: ["peach"] },
+                    { en: "Pear", ph: "/peər/", id: "Buah Pir", icon: "🍐", accept: ["pear", "pair"] },
+                    { en: "Kiwi", ph: "/ˈkiː.wiː/", id: "Buah Kiwi", icon: "🥝", accept: ["kiwi"] },
+                    { en: "Blueberry", ph: "/ˈbluː.bər.i/", id: "Buah Bluberi", icon: "🫐", accept: ["blueberry"] },
+                    { en: "Melon", ph: "/ˈmel.ən/", id: "Buah Melon", icon: "🍈", accept: ["melon"] },
+                    { en: "Guava", ph: "/ˈɡwɑː.və/", id: "Buah Jambu Biji", icon: "🍐", accept: ["guava"] },
+                    { en: "Dragon fruit", ph: "/ˈdræɡ.ən fruːt/", id: "Buah Naga", icon: "🐉", accept: ["dragon fruit", "dragonfruit"] }
+                ]
+            },
+            animals: {
+                title: "Hewan (Animals)",
+                badgeBg: "bg-yellow-50",
+                pillGrad: "from-yellow-500 to-amber-600",
+                questions: [
+                    { en: "Cat", ph: "/kæt/", id: "Kucing", icon: "🐱", accept: ["cat"] },
+                    { en: "Dog", ph: "/dɒɡ/", id: "Anjing", icon: "🐶", accept: ["dog"] },
+                    { en: "Bird", ph: "/bɜːd/", id: "Burung", icon: "🐦", accept: ["bird"] },
+                    { en: "Fish", ph: "/fɪʃ/", id: "Ikan", icon: "🐠", accept: ["fish"] },
+                    { en: "Rabbit", ph: "/ˈræb.ɪt/", id: "Kelinci", icon: "🐰", accept: ["rabbit"] },
+                    { en: "Lion", ph: "/ˈlaɪ.ən/", id: "Singa", icon: "🦁", accept: ["lion"] },
+                    { en: "Tiger", ph: "/ˈtaɪ.ɡər/", id: "Harimau", icon: "🐯", accept: ["tiger"] },
+                    { en: "Elephant", ph: "/ˈel.ɪ.fənt/", id: "Gajah", icon: "🐘", accept: ["elephant"] },
+                    { en: "Monkey", ph: "/ˈmʌŋ.ki/", id: "Monyet", icon: "🐒", accept: ["monkey"] },
+                    { en: "Cow", ph: "/kaʊ/", id: "Sapi", icon: "🐄", accept: ["cow"] },
+                    { en: "Horse", ph: "/hɔːs/", id: "Kuda", icon: "🐴", accept: ["horse"] },
+                    { en: "Sheep", ph: "/ʃiːp/", id: "Domba", icon: "🐑", accept: ["sheep", "ship"] },
+                    { en: "Duck", ph: "/dʌk/", id: "Bebek", icon: "🦆", accept: ["duck"] },
+                    { en: "Chicken", ph: "/ˈtʃɪk.ɪn/", id: "Ayam", icon: "🐔", accept: ["chicken"] },
+                    { en: "Frog", ph: "/frɒɡ/", id: "Katak", icon: "🐸", accept: ["frog"] },
+                    { en: "Turtle", ph: "/ˈtɜː.təl/", id: "Kura-kura", icon: "🐢", accept: ["turtle"] },
+                    { en: "Giraffe", ph: "/dʒɪˈrɑːf/", id: "Jerapah", icon: "🦒", accept: ["giraffe"] },
+                    { en: "Zebra", ph: "/ˈzeb.rə/", id: "Zebra", icon: "🦓", accept: ["zebra"] },
+                    { en: "Bear", ph: "/beər/", id: "Beruang", icon: "🐻", accept: ["bear"] },
+                    { en: "Butterfly", ph: "/ˈbʌt.ə.flaɪ/", id: "Kupu-kupu", icon: "🦋", accept: ["butterfly"] }
+                ]
+            },
+            plants: {
+                title: "Tumbuhan (Plants)",
+                badgeBg: "bg-green-50",
+                pillGrad: "from-green-600 to-emerald-700",
+                questions: [
+                    { en: "Tree", ph: "/triː/", id: "Pohon", icon: "🌳", accept: ["tree", "three"] },
+                    { en: "Flower", ph: "/ˈflaʊ.ər/", id: "Bunga", icon: "🌸", accept: ["flower", "flour"] },
+                    { en: "Leaf", ph: "/liːf/", id: "Daun", icon: "🍃", accept: ["leaf"] },
+                    { en: "Grass", ph: "/ɡrɑːs/", id: "Rumput", icon: "🌱", accept: ["grass"] },
+                    { en: "Root", ph: "/ruːt/", id: "Akar", icon: "🪴", accept: ["root", "route"] },
+                    { en: "Stem", ph: "/stem/", id: "Batang", icon: "🌿", accept: ["stem"] },
+                    { en: "Seed", ph: "/siːd/", id: "Biji", icon: "🌰", accept: ["seed"] },
+                    { en: "Rose", ph: "/rəʊz/", id: "Bunga Mawar", icon: "🌹", accept: ["rose"] },
+                    { en: "Sunflower", ph: "/ˈsʌnˌflaʊ.ər/", id: "Bunga Matahari", icon: "🌻", accept: ["sunflower", "sun flower"] },
+                    { en: "Tulip", ph: "/ˈtjuː.lɪp/", id: "Bunga Tulip", icon: "🌷", accept: ["tulip"] },
+                    { en: "Jasmine", ph: "/ˈdʒæz.mɪn/", id: "Bunga Melati", icon: "🌼", accept: ["jasmine"] },
+                    { en: "Orchid", ph: "/ˈɔː.kɪd/", id: "Bunga Anggrek", icon: "🌺", accept: ["orchid"] },
+                    { en: "Cactus", ph: "/ˈkæk.təs/", id: "Kaktus", icon: "🌵", accept: ["cactus"] },
+                    { en: "Bamboo", ph: "/ˌbæmˈbuː/", id: "Bambu", icon: "🎋", accept: ["bamboo"] },
+                    { en: "Palm tree", ph: "/pɑːm triː/", id: "Pohon Palem", icon: "🌴", accept: ["palm tree", "palm"] },
+                    { en: "Pine tree", ph: "/paɪn triː/", id: "Pohon Pinus", icon: "🌲", accept: ["pine tree", "pine"] },
+                    { en: "Mushroom", ph: "/ˈmʌʃ.ruːm/", id: "Jamur", icon: "🍄", accept: ["mushroom"] },
+                    { en: "Corn", ph: "/kɔːn/", id: "Jagung", icon: "🌽", accept: ["corn"] },
+                    { en: "Carrot", ph: "/ˈkær.ət/", id: "Wortel", icon: "🥕", accept: ["carrot"] },
+                    { en: "Forest", ph: "/ˈfɒr.ɪst/", id: "Hutan", icon: "🏞️", accept: ["forest"] }
+                ]
+            },
+            body: {
+                title: "Anggota Tubuh (Body)",
+                badgeBg: "bg-sky-50",
+                pillGrad: "from-sky-500 to-indigo-600",
+                questions: [
+                    { en: "Head", ph: "/hed/", id: "Kepala", icon: "🗣️", accept: ["head"] },
+                    { en: "Hair", ph: "/heər/", id: "Rambut", icon: "💇", accept: ["hair", "here"] },
+                    { en: "Eye", ph: "/aɪ/", id: "Mata", icon: "👁️", accept: ["eye", "eyes", "i"] },
+                    { en: "Ear", ph: "/ɪər/", id: "Telinga", icon: "👂", accept: ["ear", "ears"] },
+                    { en: "Nose", ph: "/nəʊz/", id: "Hidung", icon: "👃", accept: ["nose", "knows"] },
+                    { en: "Mouth", ph: "/maʊθ/", id: "Mulut", icon: "👄", accept: ["mouth"] },
+                    { en: "Tooth", ph: "/tuːθ/", id: "Gigi", icon: "🦷", accept: ["tooth", "teeth"] },
+                    { en: "Tongue", ph: "/tʌŋ/", id: "Lidah", icon: "👅", accept: ["tongue"] },
+                    { en: "Neck", ph: "/nek/", id: "Leher", icon: "🧣", accept: ["neck"] },
+                    { en: "Shoulder", ph: "/ˈʃəʊl.dər/", id: "Bahu", icon: "🤷", accept: ["shoulder"] },
+                    { en: "Arm", ph: "/ɑːm/", id: "Lengan", icon: "💪", accept: ["arm"] },
+                    { en: "Hand", ph: "/hænd/", id: "Tangan", icon: "✋", accept: ["hand", "hands"] },
+                    { en: "Finger", ph: "/ˈfɪŋ.ɡər/", id: "Jari Tangan", icon: "☝️", accept: ["finger", "fingers"] },
+                    { en: "Stomach", ph: "/ˈstʌm.ək/", id: "Perut", icon: "👕", accept: ["stomach"] },
+                    { en: "Back", ph: "/bæk/", id: "Punggung", icon: "🎒", accept: ["back"] },
+                    { en: "Leg", ph: "/leɡ/", id: "Kaki (Tungkai)", icon: "🦵", accept: ["leg", "legs"] },
+                    { en: "Knee", ph: "/niː/", id: "Lutut", icon: "🦿", accept: ["knee"] },
+                    { en: "Foot", ph: "/fʊt/", id: "Telapak Kaki", icon: "🦶", accept: ["foot", "feet"] },
+                    { en: "Toe", ph: "/təʊ/", id: "Jari Kaki", icon: "👣", accept: ["toe", "toes"] },
+                    { en: "Face", ph: "/feɪs/", id: "Wajah", icon: "😊", accept: ["face"] }
+                ]
+            },
+            greetings: {
+                title: "Salam (Greetings)",
+                badgeBg: "bg-pink-50",
+                pillGrad: "from-pink-500 to-purple-600",
+                questions: [
+                    { en: "Hello", ph: "/həˈləʊ/", id: "Halo", icon: "👋", accept: ["hello"] },
+                    { en: "Hi", ph: "/haɪ/", id: "Hai", icon: "🙋", accept: ["hi", "high"] },
+                    { en: "Good morning", ph: "/ˌɡʊd ˈmɔː.nɪŋ/", id: "Selamat Pagi", icon: "🌅", accept: ["good morning"] },
+                    { en: "Good afternoon", ph: "/ˌɡʊd ˌɑːf.təˈnuːn/", id: "Selamat Siang / Sore", icon: "☀️", accept: ["good afternoon"] },
+                    { en: "Good evening", ph: "/ˌɡʊd ˈiːv.nɪŋ/", id: "Selamat Malam (Sapaan)", icon: "🌆", accept: ["good evening"] },
+                    { en: "Good night", ph: "/ˌɡʊd ˈnaɪt/", id: "Selamat Tidur / Malam", icon: "🌙", accept: ["good night", "goodnight"] },
+                    { en: "How are you", ph: "/haʊ ɑːr juː/", id: "Apa Kabarmu?", icon: "😊", accept: ["how are you"] },
+                    { en: "I am fine", ph: "/aɪ æm faɪn/", id: "Saya Baik-baik Saja", icon: "👍", accept: ["i am fine", "i'm fine"] },
+                    { en: "Thank you", ph: "/ˈθæŋk ˌjuː/", id: "Terima Kasih", icon: "🙏", accept: ["thank you", "thanks"] },
+                    { en: "You are welcome", ph: "/juː ɑːr ˈwel.kəm/", id: "Sama-sama", icon: "🤗", accept: ["you are welcome", "you're welcome"] },
+                    { en: "Please", ph: "/pliːz/", id: "Tolong / Silakan", icon: "✨", accept: ["please"] },
+                    { en: "Sorry", ph: "/ˈsɒr.i/", id: "Maaf", icon: "😔", accept: ["sorry", "i am sorry"] },
+                    { en: "Excuse me", ph: "/ɪkˈskjuːz miː/", id: "Permisi", icon: "🙋‍♂️", accept: ["excuse me"] },
+                    { en: "Nice to meet you", ph: "/naɪs tuː miːt juː/", id: "Senang Bertemu Denganmu", icon: "🤝", accept: ["nice to meet you"] },
+                    { en: "See you later", ph: "/siː juː ˈleɪ.tər/", id: "Sampai Jumpa Nanti", icon: "👋", accept: ["see you later", "see you"] },
+                    { en: "See you tomorrow", ph: "/siː juː təˈmɒr.əʊ/", id: "Sampai Jumpa Besok", icon: "📅", accept: ["see you tomorrow"] },
+                    { en: "Goodbye", ph: "/ˌɡʊdˈbaɪ/", id: "Selamat Tinggal", icon: "🚪", accept: ["goodbye", "good bye", "bye"] },
+                    { en: "Welcome", ph: "/ˈwel.kəm/", id: "Selamat Datang", icon: "🎉", accept: ["welcome"] },
+                    { en: "Have a nice day", ph: "/hæv ə naɪs deɪ/", id: "Semoga Harimu Menyenangkan", icon: "🌈", accept: ["have a nice day"] },
+                    { en: "Good luck", ph: "/ˌɡʊd ˈlʌk/", id: "Semoga Berhasil", icon: "🍀", accept: ["good luck"] }
+                ]
+            }
+        };
+
+        /* ==================== 7. PAGE NAVIGATION ==================== */
+        function navigateToPage(pageNumber) {
+            currentPage = pageNumber;
+            [1, 2, 3, 4].forEach(num => {
+                const section = document.getElementById(`page-${num}`);
+                if (num === pageNumber) {
+                    section.classList.remove('hidden');
+                    section.classList.add('flex');
+                } else {
+                    section.classList.add('hidden');
+                    section.classList.remove('flex');
+                }
+            });
+
+            if (pageNumber <= 3) {
+                if (currentBgmTrack !== 'welcome') startBgmTrack('welcome');
+            } else if (pageNumber === 4) {
+                if (currentBgmTrack !== 'gameplay') startBgmTrack('gameplay');
+            }
+        }
+
+        async function handleStartWelcome() {
+            ensureAudioContext();
+            playSynthNote(659.25, 0.12, 'triangle', 0.15, 0);
+            playSynthNote(880.00, 0.22, 'triangle', 0.16, 0.1);
+
+            await requestInitialMicrophonePermission();
+
+            navigateToPage(2);
+            setTimeout(() => {
+                document.getElementById('input-player-name').focus();
+            }, 120);
+        }
+
+        function submitPlayerIdentity() {
+            const nameVal = document.getElementById('input-player-name').value.trim();
+            const ageVal = document.getElementById('input-player-age').value;
+            const gradeVal = document.getElementById('input-player-grade').value;
+            const errorBox = document.getElementById('identity-error-box');
+
+            if (!nameVal || !ageVal || !gradeVal) {
+                errorBox.classList.remove('hidden');
+                playBuzzerWrong();
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            playerIdentity = { name: nameVal, age: ageVal, grade: gradeVal };
+
+            document.getElementById('badge-name').textContent = playerIdentity.name;
+            document.getElementById('badge-age').textContent = playerIdentity.age;
+            document.getElementById('badge-grade').textContent = playerIdentity.grade;
+            document.getElementById('footer-player-info').textContent = `${playerIdentity.name} (${playerIdentity.age} Thn • ${playerIdentity.grade})`;
+
+            renderCategoryCards();
+            navigateToPage(3);
+            speakVoice(`Hello ${playerIdentity.name}, choose your game!`, 'en-US', 0.95, 1.1);
+        }
+
+        function renderCategoryCards() {
+            const container = document.getElementById('categories-container');
+            if (container.children.length > 0) return; // Tidak render ulang jika sudah ada
+
+            const fragment = document.createDocumentFragment();
+            Object.keys(GAME_CATEGORIES).forEach(key => {
+                const item = GAME_CATEGORIES[key];
+                const btn = document.createElement('button');
+                btn.onclick = () => launchCategoryGame(key);
+                btn.className = "category-card bg-white rounded-3xl p-4 sm:p-5 shadow-md border-4 border-white hover:border-amber-300 flex flex-col items-center text-center cursor-pointer group";
+
+                btn.innerHTML = `
+                    <div class="w-full py-3 rounded-2xl ${item.badgeBg} flex items-center justify-center mb-3">
+                        ${NATURAL_CATEGORY_ICONS[key]}
+                    </div>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+                        ${item.title}
+                    </h3>
+                    <span class="mt-2 inline-block bg-gradient-to-r ${item.pillGrad} text-white text-xs font-extrabold px-3.5 py-1 rounded-full">
+                        20 Soal 🎤
+                    </span>
+                `;
+                fragment.appendChild(btn);
+            });
+            container.appendChild(fragment);
+        }
+
+        /* ==================== 8. GAMEPLAY & QUESTION LOGIC ==================== */
+        function launchCategoryGame(categoryKey) {
+            selectedCategoryKey = categoryKey;
+            currentQuestionIdx = 0;
+            currentScore = 0;
+            refreshScoreBadge();
+
+            document.getElementById('hud-category-name').textContent = GAME_CATEGORIES[categoryKey].title;
+            navigateToPage(4);
+            displayCurrentQuestion();
+        }
+
+        function refreshScoreBadge() {
+            const scoreEl = document.getElementById('hud-score-value');
+            const boxEl = document.getElementById('hud-score-box');
+            scoreEl.textContent = currentScore;
+            boxEl.classList.add('scale-110');
+            setTimeout(() => boxEl.classList.remove('scale-110'), 200);
+        }
+
+        function displayCurrentQuestion() {
+            const cat = GAME_CATEGORIES[selectedCategoryKey];
+            activeQuestion = cat.questions[currentQuestionIdx];
+            wrongTriesCount = 0;
+            isCurrentAnswered = false;
+
+            document.getElementById('hud-question-num').textContent = currentQuestionIdx + 1;
+            const percent = ((currentQuestionIdx + 1) / 20) * 100;
+            document.getElementById('hud-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('q-english-text').textContent = activeQuestion.en;
+            document.getElementById('q-phonetic-text').textContent = activeQuestion.ph;
+            document.getElementById('q-indonesian-text').textContent = `Artinya: ${activeQuestion.id}`;
+
+            const visualBox = document.getElementById('q-visual-container');
+            if (activeQuestion.swatch) {
+                visualBox.innerHTML = `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full shadow-md border-4 border-slate-300" style="background-color: ${activeQuestion.swatch};"></div>`;
+            } else {
+                visualBox.innerHTML = `<span class="text-6xl sm:text-7xl select-none">${activeQuestion.icon}</span>`;
+            }
+
+            document.getElementById('answer-feedback-banner').classList.add('hidden');
+            document.getElementById('next-question-wrapper').classList.add('hidden');
+            document.getElementById('skip-question-wrapper').classList.add('hidden');
+            resetMicState();
+
+            setTimeout(() => {
+                pronounceCurrentTarget();
+            }, 300);
+        }
+
+        function pronounceCurrentTarget() {
+            if (!activeQuestion) return;
+            speakVoice(activeQuestion.en, 'en-US', 0.88, 1.05);
+        }
+
+        /* ==================== 9. MICROPHONE SPEECH RECOGNITION ==================== */
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let speechRecognizer = null;
+
+        function initSpeechRecognizer() {
+            if (!SpeechRecognitionAPI) return null;
+            const rec = new SpeechRecognitionAPI();
+            rec.lang = 'en-US';
+            rec.continuous = false;
+            rec.interimResults = true;
+            rec.maxAlternatives = 5;
+
+            rec.onstart = () => {
+                isMicListening = true;
+                document.getElementById('mic-active-banner').classList.remove('hidden');
+                document.getElementById('mic-live-interim').textContent = "Mikrofon aktif! Ucapkan sekarang...";
+                document.getElementById('btn-record-mic').classList.add('animate-mic-recording');
+                document.getElementById('mic-button-label').textContent = "Mendengarkan...";
+                startVolumeMeter();
+            };
+
+            rec.onresult = (event) => {
+                let interimText = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        isMicListening = false;
+                        resetMicState();
+
+                        const alternatives = [];
+                        for (let j = 0; j < event.results[i].length; j++) {
+                            alternatives.push(event.results[i][j].transcript.toLowerCase().trim());
+                        }
+                        const firstHeard = alternatives[0] || "";
+                        evaluateSpeechAlternatives(alternatives, firstHeard);
+                        return;
+                    } else {
+                        interimText += event.results[i][0].transcript;
+                    }
+                }
+
+                if (interimText) {
+                    document.getElementById('mic-live-interim').textContent = `Terdengar: "${interimText}"...`;
+                }
+            };
+
+            rec.onerror = (event) => {
+                isMicListening = false;
+                resetMicState();
+
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    updateMicBadgeUI('denied');
+                }
+
+                const fb = document.getElementById('answer-feedback-banner');
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-amber-50 border-amber-300 text-amber-900";
+                fb.classList.remove('hidden');
+                document.getElementById('recognized-speech-text').textContent =
+                    event.error === 'no-speech'
+                        ? "Tidak ada suara yang masuk ke mikrofon."
+                        : "Suara belum terdeteksi jelas oleh mikrofon.";
+                document.getElementById('feedback-status-text').textContent = "Coba ucapkan lebih dekat ke mikrofon ya!";
+            };
+
+            rec.onend = () => {
+                isMicListening = false;
+                resetMicState();
+            };
+
+            return rec;
+        }
+
+        speechRecognizer = initSpeechRecognizer();
+
+        function resetMicState() {
+            stopVolumeMeter();
+            document.getElementById('mic-active-banner').classList.add('hidden');
+            document.getElementById('btn-record-mic').classList.remove('animate-mic-recording');
+            document.getElementById('mic-button-label').textContent = "Ucapkan (Mic)";
+        }
+
+        async function activateMicrophone() {
+            if (isCurrentAnswered) return;
+
+            if (isMicListening && speechRecognizer) {
+                try { speechRecognizer.stop(); } catch (e) {}
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (!speechRecognizer) {
+                const fb = document.getElementById('answer-feedback-banner');
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-300 text-rose-900";
+                fb.classList.remove('hidden');
+                document.getElementById('recognized-speech-text').textContent = "Browser tidak mendukung fitur pengenalan suara.";
+                document.getElementById('feedback-status-text').textContent = "Gunakan Google Chrome terbaru.";
+                return;
+            }
+
+            if (!persistentMicStream || !persistentMicStream.active) {
+                await requestInitialMicrophonePermission();
+            }
+
+            setTimeout(() => {
+                try {
+                    speechRecognizer.start();
+                } catch (err) {
+                    try { speechRecognizer.abort(); } catch (e) {}
+                    setTimeout(() => {
+                        try { speechRecognizer.start(); } catch (e2) {}
+                    }, 120);
+                }
+            }, 150);
+        }
+
+        function cleanSpeechString(str) {
+            return str.toLowerCase().replace(/[.,!?'"-]/g, '').trim();
+        }
+
+        function evaluateSpeechAlternatives(alternatives, primaryText) {
+            const targetClean = cleanSpeechString(activeQuestion.en);
+            const validPool = (activeQuestion.accept || [targetClean]).map(cleanSpeechString);
+
+            let isMatch = false;
+            for (const alt of alternatives) {
+                const altClean = cleanSpeechString(alt);
+                if (
+                    altClean === targetClean ||
+                    validPool.includes(altClean) ||
+                    altClean.includes(targetClean)
+                ) {
+                    isMatch = true;
+                    break;
+                }
+            }
+
+            processPronunciationResult(primaryText, isMatch);
+        }
+
+        function processPronunciationResult(spokenText, isCorrect) {
+            if (isCurrentAnswered) return;
+
+            const fb = document.getElementById('answer-feedback-banner');
+            const heardEl = document.getElementById('recognized-speech-text');
+            const statusEl = document.getElementById('feedback-status-text');
+
+            fb.classList.remove('hidden');
+            heardEl.textContent = `Kamu mengucapkan: "${spokenText}"`;
+
+            if (isCorrect) {
+                isCurrentAnswered = true;
+                currentScore += 5;
+                refreshScoreBadge();
+
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-900 animate-pop";
+                statusEl.textContent = "🎉 Great! (+5 Poin)";
+
+                document.getElementById('next-question-wrapper').classList.remove('hidden');
+                document.getElementById('skip-question-wrapper').classList.add('hidden');
+
+                playChimeCorrect();
+                speakVoice("Great!", "en-US", 1.0, 1.2);
+            } else {
+                wrongTriesCount++;
+                fb.className = "rounded-2xl p-3.5 mb-4 border-2 bg-rose-50 border-rose-400 text-rose-900 animate-pop";
+                statusEl.textContent = "😅 Coba lagi! Dengarkan contoh lalu ucapkan kembali.";
+
+                if (wrongTriesCount >= 2) {
+                    document.getElementById('skip-question-wrapper').classList.remove('hidden');
+                }
+
+                playBuzzerWrong();
+                speakVoice("Coba lagi", "id-ID", 1.0, 1.15);
+            }
+        }
+
+        function skipCurrentQuestion() {
+            if (isCurrentAnswered) return;
+            advanceToNextQuestion();
+        }
+
+        function advanceToNextQuestion() {
+            if (currentQuestionIdx < 19) {
+                currentQuestionIdx++;
+                displayCurrentQuestion();
+            } else {
+                displayFinalResultModal();
+            }
+        }
+
+        /* ==================== 10. END OF GAME: VICTORY! vs IMPROVE! ==================== */
+        function displayFinalResultModal() {
+            const modal = document.getElementById('final-result-modal');
+            const card = document.getElementById('final-result-card');
+            const emblem = document.getElementById('final-result-emblem');
+            const heading = document.getElementById('final-result-heading');
+            const desc = document.getElementById('final-result-desc');
+            const scoreNum = document.getElementById('final-score-number');
+            const summary = document.getElementById('final-student-summary');
+
+            scoreNum.textContent = currentScore;
+            summary.textContent = `${playerIdentity.name} • ${playerIdentity.age} Tahun • ${playerIdentity.grade}`;
+
+            if (currentScore === 100) {
+                card.className = "w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-4 border-yellow-300 bg-gradient-to-b from-blue-900 via-indigo-950 to-slate-950 text-white relative overflow-hidden animate-pop";
+                emblem.innerHTML = `
+                    <svg viewBox="0 0 240 150" class="w-52 h-36 animate-float">
+                        <path d="M120 86 L18 32 L36 64 L14 72 L48 94 L26 105 L82 114 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                        <path d="M120 86 L222 32 L204 64 L226 72 L192 94 L214 105 L158 114 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                        <path d="M120 20 L166 40 V84 C166 116 120 138 120 138 C120 138 74 116 74 84 V40 Z" fill="#1D4ED8" stroke="#FDE047" stroke-width="5"/>
+                        <polygon points="120,42 129,63 152,65 134,80 140,103 120,90 100,103 106,80 88,65 111,63" fill="#FACC15"/>
+                    </svg>
+                `;
+                heading.textContent = "VICTORY!";
+                heading.className = "font-display text-5xl sm:text-6xl font-extrabold tracking-wider uppercase mb-2 text-yellow-300";
+                desc.textContent = "Luar biasa! Kamu menjawab semua 20 soal dengan nilai sempurna 100!";
+
+                playFanfareVictory();
+                setTimeout(() => {
+                    speakVoice("Victory!", "en-US", 0.85, 0.95);
+                }, 450);
+            } else {
+                card.className = "w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-4 border-cyan-300 bg-gradient-to-b from-teal-700 via-indigo-800 to-slate-900 text-white relative overflow-hidden animate-pop";
+                emblem.innerHTML = `
+                    <svg viewBox="0 0 180 140" class="w-40 h-32 animate-float">
+                        <circle cx="90" cy="70" r="54" fill="#0EA5E9" stroke="#BAE6FD" stroke-width="5"/>
+                        <path d="M90 34 L103 60 L131 64 L110 83 L115 110 L90 97 L65 110 L70 83 L49 64 L77 60 Z" fill="#FDE047"/>
+                        <path d="M90 48 V78 M78 60 L90 48 L102 60" stroke="#0369A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                `;
+                heading.textContent = "IMPROVE!";
+                heading.className = "font-display text-4xl sm:text-6xl font-extrabold tracking-wider uppercase mb-2 text-cyan-300";
+                desc.textContent = "Hebat sudah berusaha! Ayo berlatih lagi untuk mencapai skor 100!";
+
+                playFanfareImprove();
+                setTimeout(() => {
+                    speakVoice("Improve!", "en-US", 0.95, 1.1);
+                }, 400);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function restartSameGame() {
+            document.getElementById('final-result-modal').classList.add('hidden');
+            document.getElementById('final-result-modal').classList.remove('flex');
+            launchCategoryGame(selectedCategoryKey);
+        }
+
+        function backToGameMenu() {
+            document.getElementById('final-result-modal').classList.add('hidden');
+            document.getElementById('final-result-modal').classList.remove('flex');
+            navigateToPage(3);
+        }
+
+        /* ==================== 11. EXIT CONFIRMATION ==================== */
+        function openExitConfirm() {
+            const modal = document.getElementById('exit-confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExitConfirm() {
+            const modal = document.getElementById('exit-confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmExitToMenu() {
+            closeExitConfirm();
+            window.speechSynthesis.cancel();
+            if (speechRecognizer && isMicListening) speechRecognizer.stop();
+            navigateToPage(3);
+        }
+
+        document.body.addEventListener('click', () => {
+            if (!audioCtx && isMusicOn) {
+                ensureAudioContext();
+                if (currentPage <= 3) startBgmTrack('welcome');
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
